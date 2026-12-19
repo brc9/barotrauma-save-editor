@@ -1,7 +1,8 @@
-# EUROPA TERMINAL — Barotrauma Save Editor
+# EUROPA TERMINAL: Barotrauma Save Editor
 
 > **Created by BigRedCartel**  
 > A 100% client-side, single-file save editor for **Barotrauma** (`1.x` – `1.15+`, including the free Companion Update and **Home & Harbor DLC** support).
+> Note: This was created primarily with the help of **AI**. I understand the criticism I may face with this, but I just wanted a save editor to use for my friends and I. If you have any questions, comments, concerns, suggestions, or bugs, please contact me on discord (bigredcartel), and I'll try and answer ASAP. Thank you!
 
 Your save files **never leave your computer**. Everything—including `.save` GZip unpacking/repacking, `.sub` decompression, XML editing, and Multiplayer `CharacterData.xml` handling—runs directly in your browser with zero external servers, tracking, or dependencies.
 

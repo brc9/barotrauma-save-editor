@@ -1,8 +1,7 @@
-# EUROPA TERMINAL: Barotrauma Save Editor
+# EUROPA TERMINAL — Barotrauma Save Editor
 
 > **Created by BigRedCartel**  
 > A 100% client-side, single-file save editor for **Barotrauma** (`1.x` – `1.15+`, including the free Companion Update and **Home & Harbor DLC** support).
-> Note: This was created primarily with the help of **AI**. I understand the criticism I may face with this, but I just wanted a save editor to use for my friends and I. If you have any questions, comments, concerns, suggestions, or bugs, please contact me on discord (bigredcartel), and I'll try and answer ASAP. Thank you!
 
 Your save files **never leave your computer**. Everything—including `.save` GZip unpacking/repacking, `.sub` decompression, XML editing, and Multiplayer `CharacterData.xml` handling—runs directly in your browser with zero external servers, tracking, or dependencies.
 
@@ -28,7 +27,7 @@ Your save files **never leave your computer**. Everything—including `.save` GZ
 ### Campaign, Economy & Save Diagnostics
 - **Native `.save` & `.sub` Archive Engine:** Drag and drop `.save` archives, unpacked `gamesession.xml`, standalone `.sub` files, and Multiplayer `*_CharacterData.xml` (even simultaneously). Repacks cleanly into Barotrauma's native `SaveUtil.cs` GZip binary format.
 - **Ship Bank (`<Wallet>`):** Edits the real `<Wallet balance="..." rewarddistribution="..."/>` tag (clamped safely to Barotrauma's `MaxMoney = 1,073,741,823`) instead of stale legacy attributes.
-- **Official Difficulty Presets & Rules:** One-click `Easy`, `Normal`, `Hard`, `Abyssal`, and `Chill / Low Grind` presets, Jovian Radiation control, Owned Submarines, Team Unlocked Recipes, Submarine Pets, and **Singleplayer ↔ Multiplayer Save Conversion** (plus importing MP players into SP crew).
+- **Official Difficulty Presets & Rules:** One-click `Easy`, `Normal`, `Hard`, `Abyssal`, and `Chill / Low Grind` presets, Jovian Radiation control, Owned Submarines, Team Unlocked Recipes, Submarine Pets, **Singleplayer ↔ Multiplayer Save Conversion**, and **Campaign Transplant** *(copy your submarine `.sub` files, upgrades, bank & crew onto a freshly generated map save)*.
 - **Automatic Save Integrity Diagnostics:** Flags stuck cargo delivery flags, `cheatsenabled` achievement locks, out-of-bounds bank balances, missing owned subs, hostile factions, permadeath flags, injured crew, and Home & Harbor DLC dependencies—with 1-click fixes.
 
 ### Authentic 12-Category Shipyard & Crush Depth
@@ -37,7 +36,7 @@ Your save files **never leave your computer**. Everything—including `.save` GZ
 - Optional setting to unlock vanilla tier caps or edit modded upgrade keys.
 
 ### Interactive Europa Map, Stores & Cargo
-- **Europa Map:** Pan & zoom across all 6 biomes (`Cold Caverns` → `Eye of Europa`), teleport your submarine, set waypoints, rename outposts properly (sets `rawName`), edit colony `BasePopulation` & `TimesVisited`, reveal the full map (`<discovered>`), unlock biome gates, activate beacon stations, toggle outpost missions, and respawn killed NPCs.
+- **Europa Map:** Pan & zoom across all 6 biomes (`Cold Caverns` → `Eye of Europa`), teleport your submarine, set waypoints, rename outposts properly (sets `rawName`), edit colony `BasePopulation` & `TimesVisited`, reveal the full map (`<discovered>`), unlock biome gates, activate beacon stations, toggle outpost missions, respawn killed NPCs, or reset a visited station back to unvisited.
 - **Outpost Stores:** Edits direct `<store>` children safely without touching `<lifetimestock>`, includes a 1-click **Reset Lifetime Stock** button, live stock search, and merchant bank/restock controls.
 - **Cargo Manifest:** Queue custom items or 5 one-click supply packs (Armory, Fuel & O2, Medbay, Deep Diving Suits, Crafting Alloys) with `deliverimmediately="false"` enforced so Barotrauma reliably spawns deliveries on undock.
 

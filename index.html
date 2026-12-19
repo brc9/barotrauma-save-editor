@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  EUROPA TERMINAL v8 — Barotrauma Save Editor
+  EUROPA TERMINAL v9 — Barotrauma Save Editor
   Created by BigRedCartel
   100% Offline, Client-Side Single-File Web Application
   Supports Barotrauma 1.x–1.15+ (Companion Update & Home & Harbor DLC)
@@ -15,7 +15,7 @@
 <meta property="og:description" content="100% offline client-side Barotrauma save editor supporting .save archives, .sub files, Shipyard tier overrides & crush depth, Europa Map editing, limb health, SP/MP conversion, Home & Harbor DLC, and Multiplayer CharacterData.xml." />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060c13'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338e4d4' stroke-width='3' opacity='0.45'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%2338e4d4' stroke-width='2.5' opacity='0.7'/%3E%3Cline x1='32' y1='32' x2='48' y2='16' stroke='%2338e4d4' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2338e4d4'/%3E%3C/svg%3E" />
-<title>EUROPA TERMINAL v8 // Barotrauma Save Editor by BigRedCartel</title>
+<title>EUROPA TERMINAL v9 // Barotrauma Save Editor by BigRedCartel</title>
 <style>
   /* =====================================================================
      BAROTRAUMA SUBMARINE TERMINAL THEMES (6 LORE PALETTES)
@@ -918,7 +918,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" opacity="0.5"/><circle cx="12" cy="12" r="4.5" opacity="0.7"/><line x1="12" y1="12" x2="18.5" y2="5.5"/></svg>
       </div>
       <div>
-        <div class="brand-title">EUROPA TERMINAL <span style="font-size:10px;opacity:0.7;">v8</span></div>
+        <div class="brand-title">EUROPA TERMINAL <span style="font-size:10px;opacity:0.7;">v9</span></div>
         <div class="brand-sub">BAROTRAUMA SAVE EDITOR · BY BIGREDCARTEL</div>
       </div>
     </div>
@@ -974,7 +974,7 @@
         </button>
         <div class="credit-box">
           <div>MADE BY <strong>BIGREDCARTEL</strong></div>
-          <div style="font-size:9.5px;opacity:0.85;">Europa Terminal v8 · 100% Offline</div>
+          <div style="font-size:9.5px;opacity:0.85;">Europa Terminal v9 · 100% Offline</div>
         </div>
       </div>
     </aside>
@@ -1088,7 +1088,7 @@
       </div>
       <div style="margin-top:4px;padding:12px 14px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--cyan-dim),var(--bg-input));border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cyan);">EUROPA TERMINAL v8 · MADE BY BIGREDCARTEL</div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cyan);">EUROPA TERMINAL v9 · MADE BY BIGREDCARTEL</div>
           <div style="font-size:11.5px;color:var(--text-1);margin-top:2px;">100% client-side Barotrauma 1.x–1.15+ (Companion Update &amp; Home &amp; Harbor DLC) save editor. Your save files never leave your device.</div>
         </div>
         <button class="btn-primary btn-sm" onclick="closeSettings(); startTutorial(0);"><span class="ico" data-ico="book"></span> Launch Tutorial</button>
@@ -1129,6 +1129,22 @@
     <div class="modal-foot">
       <button onclick="closeImportPlayerModal()">Cancel</button>
       <button class="btn-emerald" onclick="confirmImportPlayerXml()"><span class="ico" data-ico="check"></span> Import Player</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMPAIGN TRANSPLANT MODAL (BOAT + CREW -> FRESH MAP SAVE) -->
+<div class="modal-backdrop" id="transplantModal" onclick="if(event.target===this) closeTransplantModal()">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-head">
+      <h3><span class="ico" data-ico="swap"></span> CAMPAIGN TRANSPLANT // NEW MAP MIGRATION</h3>
+      <button class="btn-sm" onclick="closeTransplantModal()"><span class="ico" data-ico="x"></span></button>
+    </div>
+    <input type="file" id="transplantTargetInput" accept=".save,.xml" style="display:none" />
+    <div class="modal-body" id="transplantBody"></div>
+    <div class="modal-foot" id="transplantFoot">
+      <button onclick="closeTransplantModal()">Cancel</button>
+      <button class="btn-primary" id="btnApplyTransplant" disabled onclick="applyCampaignTransplant()"><span class="ico" data-ico="check"></span> Apply Transplant</button>
     </div>
   </div>
 </div>
@@ -1753,7 +1769,7 @@ let selectedMapLocIdx = null, selectedMapConnIdx = null;
 
 function loadSettings() {
   try {
-    const raw = localStorage.getItem('europa_terminal_v8') || localStorage.getItem('europa_terminal_v7') || localStorage.getItem('europa_terminal_v4');
+    const raw = localStorage.getItem('europa_terminal_v9') || localStorage.getItem('europa_terminal_v8') || localStorage.getItem('europa_terminal_v7') || localStorage.getItem('europa_terminal_v4');
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw);
     if (parsed.autoSyncHullTier !== undefined && parsed.autoSyncTierModifiers === undefined) {
@@ -1762,7 +1778,7 @@ function loadSettings() {
     return { ...DEFAULT_SETTINGS, ...parsed };
   } catch { return { ...DEFAULT_SETTINGS }; }
 }
-function saveSettings() { try { localStorage.setItem('europa_terminal_v8', JSON.stringify(settings)); } catch {} }
+function saveSettings() { try { localStorage.setItem('europa_terminal_v9', JSON.stringify(settings)); } catch {} }
 function updateSetting(k, v) { settings[k] = v; saveSettings(); syncSettingsUI(); renderActiveTab(); }
 function resetSettings() { settings = { ...DEFAULT_SETTINGS }; saveSettings(); syncSettingsUI(); renderThemeDock(); renderActiveTab(); showToast('Settings reset to defaults'); }
 function syncSettingsUI() {
@@ -1812,12 +1828,19 @@ function recomputeDirtyFlags() {
   if (charDoc && cleanCharSnapshot) isCharDirty = captureRawDoc(charDoc) !== cleanCharSnapshot;
 }
 
-function pushUndoSnapshot(target = 'campaign') {
-  const snap = {
+function makeUndoSnapshot() {
+  return {
     campXml: xmlDoc ? captureRawDoc(xmlDoc) : null,
-    charXml: charDoc ? captureRawDoc(charDoc) : null
+    charXml: charDoc ? captureRawDoc(charDoc) : null,
+    archiveFiles: archiveFiles.map(f => ({ name: f.name, data: f.data })),
+    loadedFileName,
+    loadedMode,
+    charFileName
   };
-  undoStack.push(snap);
+}
+
+function pushUndoSnapshot(target = 'campaign') {
+  undoStack.push(makeUndoSnapshot());
   if (undoStack.length > MAX_HISTORY) undoStack.shift();
   redoStack = [];
   if (target === 'campaign' || target === 'both') isCampaignDirty = true;
@@ -1828,6 +1851,13 @@ function pushUndoSnapshot(target = 'campaign') {
 function restoreSnapshot(snap) {
   if (snap.campXml) xmlDoc = new DOMParser().parseFromString(snap.campXml, 'application/xml');
   if (snap.charXml) charDoc = new DOMParser().parseFromString(snap.charXml, 'application/xml');
+  if (Array.isArray(snap.archiveFiles)) archiveFiles = snap.archiveFiles.map(f => ({ name: f.name, data: f.data }));
+  if (typeof snap.loadedFileName === 'string') loadedFileName = snap.loadedFileName;
+  if (snap.loadedMode !== undefined) loadedMode = snap.loadedMode;
+  if (typeof snap.charFileName === 'string') charFileName = snap.charFileName;
+  const activeSub = getGs()?.getAttribute('submarine') || '';
+  if (activeSub) syncSubTierFromName(activeSub);
+  selectedMapLocIdx = getMap()?.getAttribute('currentlocation') || null;
   detectMechanicTalents();
   recomputeDirtyFlags();
   updateUIStatus();
@@ -1836,10 +1866,7 @@ function restoreSnapshot(snap) {
 
 function undoAction() {
   if (!undoStack.length) return;
-  redoStack.push({
-    campXml: xmlDoc ? captureRawDoc(xmlDoc) : null,
-    charXml: charDoc ? captureRawDoc(charDoc) : null
-  });
+  redoStack.push(makeUndoSnapshot());
   restoreSnapshot(undoStack.pop());
   updateHistoryButtons();
   showToast('Undid last change');
@@ -1847,10 +1874,7 @@ function undoAction() {
 
 function redoAction() {
   if (!redoStack.length) return;
-  undoStack.push({
-    campXml: xmlDoc ? captureRawDoc(xmlDoc) : null,
-    charXml: charDoc ? captureRawDoc(charDoc) : null
-  });
+  undoStack.push(makeUndoSnapshot());
   restoreSnapshot(redoStack.pop());
   updateHistoryButtons();
   showToast('Redid change');
@@ -1998,12 +2022,23 @@ async function packBarotraumaSave(files) {
    ============================================================================ */
 document.getElementById('fileInputAny').addEventListener('change', async e => { if (e.target.files.length) await handleFileList(e.target.files); e.target.value = ''; });
 document.getElementById('fileInputChar').addEventListener('change', async e => { if (e.target.files.length) await handleFileList(e.target.files); e.target.value = ''; });
-window.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('dropOverlay').classList.add('show'); });
+document.getElementById('transplantTargetInput')?.addEventListener('change', async e => { if (e.target.files.length) await handleTransplantTargetFile(e.target.files[0]); e.target.value = ''; });
+window.addEventListener('dragover', e => {
+  e.preventDefault();
+  if (!document.getElementById('transplantModal')?.classList.contains('open')) {
+    document.getElementById('dropOverlay').classList.add('show');
+  }
+});
 window.addEventListener('dragleave', e => { if (e.relatedTarget === null) document.getElementById('dropOverlay').classList.remove('show'); });
 window.addEventListener('drop', async e => {
   e.preventDefault();
   document.getElementById('dropOverlay').classList.remove('show');
-  if (e.dataTransfer.files.length) await handleFileList(e.dataTransfer.files);
+  if (!e.dataTransfer.files.length) return;
+  if (document.getElementById('transplantModal')?.classList.contains('open')) {
+    await handleTransplantTargetFile(e.dataTransfer.files[0]);
+    return;
+  }
+  await handleFileList(e.dataTransfer.files);
 });
 
 async function handleFileList(fileList) {
@@ -2472,7 +2507,7 @@ function renderStartScreen(el) {
   el.innerHTML = `<div class="hero">
     <div class="hero-header">
       <div class="hero-credit-pill">${ico('anchor', 12)} MADE BY BIGREDCARTEL · 100% OFFLINE &amp; CLIENT-SIDE</div>
-      <h1>EUROPA <span>TERMINAL</span> <span style="font-size:15px;opacity:0.7;">v8</span></h1>
+      <h1>EUROPA <span>TERMINAL</span> <span style="font-size:15px;opacity:0.7;">v9</span></h1>
       <p>Submarine terminal save editor for Barotrauma 1.x–1.15+ (Companion Update &amp; Home &amp; Harbor DLC). Unpack &amp; repack <code>.save</code> archives, tune Shipyard upgrades &amp; crush depth, chart Europa, heal limb wounds, convert SP ↔ MP saves, and edit Multiplayer <code>CharacterData.xml</code>.</p>
     </div>
     <div class="grid-2" style="margin-bottom:18px;">
@@ -2651,6 +2686,7 @@ function renderCampaignTab(el) {
             <span style="font-size:12px;color:var(--text-1);">Mode: <strong style="color:var(--cyan);">${sp ? 'Singleplayer' : 'Multiplayer'}</strong></span>
             <div class="row">
               <button class="btn-violet btn-sm" onclick="convertCampaignMode()">${ico('swap', 12)} Convert to ${sp ? 'Multiplayer' : 'Singleplayer'}</button>
+              <button class="btn-sm" onclick="openTransplantModal()" title="Copy your submarine, .sub files, upgrades &amp; crew onto a freshly generated map save">${ico('compass', 12)} Transplant to New Map</button>
               ${sp && charDoc ? '<button class="btn-emerald btn-sm" onclick="importMpPlayersIntoSpCrew()">' + ico('download', 12) + ' Import MP Players → SP Crew</button>' : ''}
             </div>
           </div>
@@ -3275,6 +3311,7 @@ function renderMapTab(el) {
         <button class="btn-sm" onclick="revealFullMap()">${ico('eye', 12)} Reveal Map</button>
         <button class="btn-amber btn-sm" onclick="unlockAllBiomeGates()">${ico('unlock', 12)} Unlock Gates</button>
         <button class="btn-sm" onclick="activateAllBeacons()">${ico('beacon', 12)} Activate Beacons</button>
+        <button class="btn-sm" onclick="openTransplantModal()" title="Copy your current boat, upgrades &amp; crew onto a freshly generated map save">${ico('swap', 12)} Transplant Map</button>
       </div>
       <div class="map-box" id="mapBox">
         <svg id="europaSvg" preserveAspectRatio="xMidYMid meet"></svg>
@@ -3338,6 +3375,14 @@ function addMapIndexToSet(tagName, id) {
   const set = getMapIndexSet(tagName);
   set.add(String(id));
   const node = ensureChild(mapEl, tagName);
+  node.setAttribute('indices', Array.from(set).sort((a, b) => Number(a) - Number(b)).join(','));
+}
+function removeMapIndexFromSet(tagName, id) {
+  const mapEl = getMap(); if (!mapEl) return;
+  const node = mapEl.querySelector(':scope > ' + tagName);
+  if (!node) return;
+  const set = getMapIndexSet(tagName);
+  set.delete(String(id));
   node.setAttribute('indices', Array.from(set).sort((a, b) => Number(a) - Number(b)).join(','));
 }
 
@@ -3432,6 +3477,8 @@ function renderMapInspector() {
   const hasTaken = !!(loc.getAttribute('takenitems') || '').trim();
   const locDlcNodes = getDlcExtensionNodes(loc, STANDARD_LOC_CHILDREN);
   const isDescFac = (loc.getAttribute('Faction') || '').toLowerCase() === 'descendants' || (loc.getAttribute('SecondaryFaction') || '').toLowerCase() === 'descendants';
+  const locType = loc.getAttribute('type') || 'None';
+  const isVisited = getMapIndexSet('visited').has(id) || (parseInt(loc.getAttribute('TimesVisited') || '0', 10) || 0) > 0 || !!loc.querySelector(':scope > store') || missions.length > 0 || killedCount > 0 || hasTaken;
 
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px;"><strong style="color:var(--cyan);font-family:var(--font-mono);">#${esc(id)} · ${esc(getLocDisplayName(loc))}</strong>${isCur ? '<span class="badge badge-cyan">SUB HERE</span>' : ''}</div>
     <div class="row" style="margin-bottom:12px;">
@@ -3454,7 +3501,8 @@ function renderMapInspector() {
       <div class="field"><label>Base Population <span class="hint">colonies</span></label><input type="number" min="-1" value="${esc(loc.getAttribute('BasePopulation') ?? -1)}" onchange="pushUndoSnapshot('campaign'); setLocAttr('${esc(id)}','BasePopulation',this.value);" /></div>
       <div class="field"><label>Times Visited</label><input type="number" min="0" value="${esc(loc.getAttribute('TimesVisited') || 0)}" onchange="pushUndoSnapshot('campaign'); setLocAttr('${esc(id)}','TimesVisited',this.value);" /></div>
     </div>
-    ${(killedCount > 0 || hasTaken) ? '<button class="btn-emerald btn-sm" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="resetOutpostState(\'' + esc(id) + '\')">' + ico('refresh', 12) + ' Respawn Dead NPCs (' + killedCount + ') &amp; Reset Stolen Items</button>' : ''}
+    ${(killedCount > 0 || hasTaken) ? '<button class="btn-emerald btn-sm" style="width:100%;justify-content:center;margin-bottom:8px;" onclick="resetOutpostState(\'' + esc(id) + '\')">' + ico('refresh', 12) + ' Respawn Dead NPCs (' + killedCount + ') &amp; Reset Stolen Items</button>' : ''}
+    ${(locType !== 'None' && isVisited) ? '<button class="btn-sm" style="width:100%;justify-content:center;margin-bottom:10px;" ' + (isCur ? 'disabled title="Move sub to another station first — or use Transplant Map to swap onto a fresh map"' : 'title="Clears visited flag, TimesVisited, cached stores &amp; missions so Barotrauma regenerates this outpost on next visit"') + ' onclick="resetOutpostToUnvisited(\'' + esc(id) + '\')">' + ico('refresh', 12) + ' ' + (isCur ? 'Reset to Unvisited (Sub Docked Here)' : 'Reset Station to Unvisited') + '</button>' : ''}
     ${locDlcNodes.length ? `<div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:10px;">
       <div class="row" style="justify-content:space-between;margin-bottom:6px;"><span style="font-family:var(--font-mono);font-size:10px;color:var(--amber);">OUTPOST DLC / PLUGIN DATA</span> ${DLC_BADGE_HTML}</div>
       ${locDlcNodes.map((n, ni) => '<div style="padding:6px 8px;background:var(--bg-input);border:1px solid var(--border);border-radius:5px;margin-bottom:5px;font-family:var(--font-mono);font-size:11px;"><div style="color:var(--cyan);margin-bottom:4px;">&lt;' + esc(n.tagName) + '&gt;</div>' + Array.from(n.attributes).map(a => '<div class="row" style="justify-content:space-between;gap:6px;margin-bottom:3px;"><span style="color:var(--text-2);font-size:10px;">' + esc(a.name) + '</span><input type="text" style="width:120px;padding:2px 5px;font-size:10.5px;" data-loc="' + esc(id) + '" data-ni="' + ni + '" data-attr="' + esc(a.name) + '" value="' + esc(a.value) + '" onchange="setLocExtAttr(this.dataset.loc,Number(this.dataset.ni),this.dataset.attr,this.value)" /></div>').join('') + '</div>').join('')}
@@ -3508,6 +3556,21 @@ function resetOutpostState(locId) {
   l.removeAttribute('takenitems');
   l.querySelectorAll(':scope > killedcharacter').forEach(k => k.remove());
   renderMapInspector(); showToast('Reset outpost NPCs & stolen items');
+}
+function resetOutpostToUnvisited(locId) {
+  const mapEl = getMap();
+  const l = mapEl?.querySelector(':scope > location[i="' + CSS.escape(locId) + '"]'); if (!l) return;
+  if (mapEl.getAttribute('currentlocation') === locId) {
+    showToast('Move submarine away first, or use Transplant Map for a clean map reset', 'warn');
+    return;
+  }
+  pushUndoSnapshot('campaign');
+  removeMapIndexFromSet('visited', locId);
+  l.setAttribute('TimesVisited', '0');
+  l.removeAttribute('takenitems');
+  l.querySelectorAll(':scope > killedcharacter, :scope > store, :scope > lifetimestock, :scope > missions').forEach(n => n.remove());
+  updateUIStatus(); renderMapSvgOnly(); renderMapInspector();
+  showToast('Reset ' + getLocDisplayName(l) + ' to unvisited (outpost NPCs, stores & missions will regenerate next visit)');
 }
 function teleportSubToLocation(id) {
   pushUndoSnapshot('campaign');
@@ -4982,6 +5045,7 @@ function buildQuickSearchCatalog() {
   ];
   tabs.forEach(([id, title]) => items.push({ cat: 'Tab', title, sub: 'Navigate to tab', act: () => switchTab(id) }));
   if (xmlDoc) {
+    items.push({ cat: 'Action', title: 'Campaign Transplant (Boat & Crew to New Map)', sub: 'Merge sub, .sub archive, upgrades & crew onto a fresh map save', act: () => openTransplantModal() });
     SHIPYARD_CATEGORIES.forEach(c => items.push({ cat: 'Shipyard', title: c.label + ' Upgrades', sub: 'Jump to Shipyard category', act: () => { selectedShipyardCat = c.id; switchTab('upgrades'); } }));
     UPGRADE_CATALOG.forEach(u => items.push({ cat: 'Upgrade', title: u.label + ' (' + u.group + ')', sub: u.key, act: () => { selectedShipyardCat = u.cat; switchTab('upgrades'); } }));
     Array.from(getMap()?.querySelectorAll(':scope > location') || []).forEach(l => {
@@ -5035,6 +5099,7 @@ document.addEventListener('keydown', e => {
     if (document.getElementById('searchModal')?.classList.contains('open')) { closeQuickSearch(); return; }
     if (document.getElementById('settingsModal')?.classList.contains('open')) { closeSettings(); return; }
     if (document.getElementById('importPlayerModal')?.classList.contains('open')) { closeImportPlayerModal(); return; }
+    if (document.getElementById('transplantModal')?.classList.contains('open')) { closeTransplantModal(); return; }
     if (document.getElementById('themePanel')?.classList.contains('open')) { toggleThemePanel(false); return; }
     if (tourActive) { closeTutorial(); return; }
   }
@@ -5262,7 +5327,7 @@ let tourActive = false, tourStep = 0;
 
 const TOUR_STEPS = [
   {
-    title: 'Welcome to Europa Terminal v8',
+    title: 'Welcome to Europa Terminal v9',
     desc: 'Built by BigRedCartel, Europa Terminal is a 100% offline, client-side Barotrauma save editor. Your files never leave your computer — everything runs inside your browser.',
     tip: 'Want to practice risk-free? Click "Load Demo Save" below to explore with a real v1.15.38.1 campaign + 3 players before touching your own save.',
     target: null, tab: null, showDemoBtn: true
@@ -5507,9 +5572,9 @@ Always make a backup copy of your \`.save\` and \`*_CharacterData.xml\` files be
 
 ## Key Features
 - Native \`.save\` GZip archive unpack/repack & \`.sub\` XML inspector
-- Ship Bank (\`<Wallet>\`), official Easy/Normal/Hard/Abyssal presets, Jovian Radiation, SP <-> MP conversion
+- Ship Bank (\`<Wallet>\`), official Easy/Normal/Hard/Abyssal presets, Jovian Radiation, SP <-> MP conversion, and Campaign Transplant (move boat + \`.sub\` files + upgrades + crew onto a fresh map save)
 - Authentic 12-category Shipyard with live Crush Depth meter & Mechanic Retrofit/Iron Storm metadata sync
-- Interactive Europa Map across all 6 biomes (teleport, rename via \`rawName\`, reveal map, unlock gates, activate beacons)
+- Interactive Europa Map across all 6 biomes (teleport, rename via \`rawName\`, reveal map, unlock gates, activate beacons, reset station to unvisited)
 - Outpost Stores (\`<store>\` + \`<lifetimestock>\` protection) & Cargo Manifest (\`deliverimmediately="false"\` safety)
 - Multiplayer \`CharacterData.xml\` & Crew/AI Bots: XP math, skills, talents, limb injuries, 115+ verified afflictions (Smart Heal keeps \`highmorale\`, \`husksymbiosis\`, genes & custom buffs), nested container inventory, Copy/Import Player XML
 - Home & Harbor DLC support with explicit \`[H&H DLC]\` badges & disclaimers
@@ -5626,7 +5691,7 @@ async function getCleanSelfHtml() {
   clone.setAttribute('data-theme', 'sonar');
   const body = clone.querySelector('body');
   if (body) body.className = 'crt-fx';
-  ['mainView', 'datalistBank', 'themeGrid', 'quickSearchResults', 'tourDots', 'tourExtraAction'].forEach(id => {
+  ['mainView', 'datalistBank', 'themeGrid', 'quickSearchResults', 'tourDots', 'tourExtraAction', 'transplantBody'].forEach(id => {
     const n = clone.querySelector('#' + id);
     if (n) n.innerHTML = '';
   });
@@ -5685,7 +5750,363 @@ async function downloadOfflineHtmlOnly() {
   }
 }
 
-// Boot Europa Terminal v8
+/* ============================================================================
+   19. CAMPAIGN TRANSPLANT / NEW MAP MIGRATION (BOAT + .SUB + CREW -> NEW MAP)
+   ============================================================================ */
+let transplantTarget = null;
+const transplantOpts = {
+  sub: true,
+  upgrades: true,
+  crew: true,
+  bank: true,
+  cargoPets: true,
+  recipes: true,
+  factions: false,
+  settings: false
+};
+
+function openTransplantModal() {
+  if (!xmlDoc) { showToast('Load your existing campaign save first', 'warn'); return; }
+  transplantTarget = null;
+  document.getElementById('transplantModal')?.classList.add('open');
+  renderTransplantModal();
+}
+function closeTransplantModal() {
+  document.getElementById('transplantModal')?.classList.remove('open');
+}
+function toggleTransplantOpt(key, val) {
+  transplantOpts[key] = !!val;
+  renderTransplantModal();
+}
+
+async function handleTransplantTargetFile(file) {
+  if (!file) return;
+  try {
+    const u8 = new Uint8Array(await file.arrayBuffer());
+    const lowName = file.name.toLowerCase();
+    let files = [], xmlText = '', mode = 'xml';
+    if (lowName.endsWith('.save') || isGzip(u8)) {
+      const dec = isGzip(u8) ? await gunzipBytes(u8) : u8;
+      files = await unpackBarotraumaSave(dec.buffer.slice(dec.byteOffset, dec.byteOffset + dec.byteLength));
+      const gsEntry = files.find(f => f.name.toLowerCase().endsWith('gamesession.xml'));
+      if (!gsEntry) throw new Error('No gamesession.xml found inside ' + file.name);
+      xmlText = new TextDecoder('utf-8').decode(gsEntry.data).replace(/^\uFEFF/, '');
+      mode = 'save';
+    } else {
+      xmlText = new TextDecoder('utf-8').decode(u8).replace(/^\uFEFF/, '');
+      files = [{ name: 'gamesession.xml', data: u8 }];
+      mode = 'xml';
+    }
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('XML parse error in ' + file.name);
+    if (doc.documentElement?.tagName !== 'Gamesession') throw new Error('Expected a Barotrauma campaign save (<Gamesession>), got <' + (doc.documentElement?.tagName || '?') + '>');
+    if (!doc.querySelector('map')) throw new Error('Target save does not contain a <map> element.');
+    transplantTarget = { fileName: file.name, mode, xmlDoc: doc, archiveFiles: files };
+    renderTransplantModal();
+    showToast('Loaded fresh target map: ' + file.name);
+  } catch (err) {
+    showToast('Could not load target save: ' + err.message, 'error');
+  }
+}
+
+function getTransplantSourceStats() {
+  const gs = getGs(), camp = getCampaign();
+  const subName = gs?.getAttribute('submarine') || 'Unknown';
+  const subFiles = archiveFiles.filter(f => f.name.toLowerCase().endsWith('.sub'));
+  const subKb = (subFiles.reduce((s, f) => s + f.data.length, 0) / 1024).toFixed(1);
+  const upgLvls = UPGRADE_CATALOG.reduce((s, u) => s + (parseInt(getMetaDataValue(u.key, '0'), 10) || 0), 0);
+  const crewCount = getCrewChars().length;
+  const bank = getBankBalance();
+  const cargoCount = camp?.querySelectorAll(':scope > cargo > item').length || 0;
+  const petsCount = camp?.querySelectorAll(':scope > creatures > creature').length || 0;
+  const recipeCount = camp?.querySelectorAll(':scope > unlockedrecipe').length || 0;
+  const facCount = getAllFactionEntries().length;
+  return { subName, subFiles, subKb, upgLvls, crewCount, bank, cargoCount, petsCount, recipeCount, facCount, isSp: isSingleplayer() };
+}
+
+function performCampaignTransplant(srcDoc, srcArchive, dstDoc, dstArchive, opts) {
+  const mergedDoc = new DOMParser().parseFromString(new XMLSerializer().serializeToString(dstDoc), 'application/xml');
+  const srcGs = srcDoc.querySelector('Gamesession');
+  const srcCamp = srcDoc.querySelector('MultiPlayerCampaign') || srcDoc.querySelector('SinglePlayerCampaign');
+  const dstGs = mergedDoc.querySelector('Gamesession');
+  const dstCamp = mergedDoc.querySelector('MultiPlayerCampaign') || mergedDoc.querySelector('SinglePlayerCampaign');
+  const dstMap = dstCamp?.querySelector(':scope > map') || mergedDoc.querySelector('map');
+  if (!srcGs || !srcCamp || !dstGs || !dstCamp || !dstMap) {
+    throw new Error('Source or target save is missing required campaign/map elements.');
+  }
+
+  const dstIsSp = dstCamp.tagName === 'SinglePlayerCampaign';
+  const ensureOn = (parent, tag) => {
+    let c = parent.querySelector(':scope > ' + tag);
+    if (!c) { c = mergedDoc.createElement(tag); parent.appendChild(c); }
+    return c;
+  };
+  const srcMeta = srcCamp.querySelector(':scope > Metadata') || srcDoc.querySelector('Metadata');
+  const dstMeta = ensureOn(dstCamp, 'Metadata');
+
+  let mergedArchive = dstArchive.map(f => ({ name: f.name, data: f.data }));
+  const summary = { copiedSubs: 0, copiedUpgrades: 0, copiedCrew: 0, bank: null, cargo: 0, pets: 0, recipes: 0, factions: 0 };
+
+  if (opts.sub) {
+    const activeSub = srcGs.getAttribute('submarine') || '';
+    if (activeSub) dstGs.setAttribute('submarine', activeSub);
+    const oldOwned = dstGs.querySelector(':scope > ownedsubmarines');
+    if (oldOwned) oldOwned.remove();
+    const srcOwned = srcGs.querySelector(':scope > ownedsubmarines');
+    const newOwned = srcOwned ? mergedDoc.importNode(srcOwned, true) : mergedDoc.createElement('ownedsubmarines');
+    if (activeSub && !Array.from(newOwned.querySelectorAll(':scope > sub')).some(s => (s.getAttribute('name') || '').toLowerCase() === activeSub.toLowerCase())) {
+      const s = mergedDoc.createElement('sub'); s.setAttribute('name', activeSub); newOwned.appendChild(s);
+    }
+    dstGs.insertBefore(newOwned, dstGs.firstChild);
+
+    const ownedLower = new Set(Array.from(newOwned.querySelectorAll(':scope > sub')).map(s => (s.getAttribute('name') || '').toLowerCase()));
+    if (activeSub) ownedLower.add(activeSub.toLowerCase());
+
+    const srcSubEntries = srcArchive.filter(f => f.name.toLowerCase().endsWith('.sub'));
+    const srcSubNamesLower = new Set(srcSubEntries.map(f => f.name.toLowerCase()));
+
+    mergedArchive = mergedArchive.filter(f => {
+      const low = f.name.toLowerCase();
+      if (!low.endsWith('.sub')) return true;
+      if (srcSubNamesLower.has(low)) return false;
+      const base = low.split('/').pop().replace(/\.sub$/, '');
+      return ownedLower.has(base);
+    });
+    srcSubEntries.forEach(f => mergedArchive.push({ name: f.name, data: f.data }));
+    summary.copiedSubs = srcSubEntries.length;
+  }
+
+  if (opts.upgrades) {
+    const isUpgKey = (k) => k.startsWith('upgrade.') || k.startsWith('tiermodifiers.') || k === 'tiermodifieroverride';
+    Array.from(dstMeta.children).forEach(d => {
+      if (d.tagName === 'Data' && isUpgKey(d.getAttribute('key') || '')) d.remove();
+    });
+    Array.from(srcMeta?.children || []).forEach(d => {
+      if (d.tagName === 'Data' && isUpgKey(d.getAttribute('key') || '')) {
+        dstMeta.appendChild(mergedDoc.importNode(d, true));
+        summary.copiedUpgrades++;
+      }
+    });
+    ['upgrademanager', 'pendingupgrades'].forEach(tag => {
+      dstCamp.querySelector(':scope > ' + tag)?.remove();
+      const sNode = srcCamp.querySelector(':scope > ' + tag);
+      if (sNode) dstCamp.appendChild(mergedDoc.importNode(sNode, true));
+    });
+  }
+
+  if (opts.crew) {
+    dstCamp.querySelector(':scope > crew')?.remove();
+    dstCamp.querySelector(':scope > bots')?.remove();
+    const srcChars = Array.from(srcCamp.querySelectorAll(':scope > crew > Character, :scope > bots > Character'));
+    const container = mergedDoc.createElement(dstIsSp ? 'crew' : 'bots');
+    if (!dstIsSp) container.setAttribute('hasbots', srcChars.length > 0 ? 'true' : 'false');
+    srcChars.forEach(c => container.appendChild(mergedDoc.importNode(c, true)));
+    dstCamp.appendChild(container);
+    summary.copiedCrew = srcChars.length;
+  }
+
+  if (opts.bank) {
+    const sw = srcCamp.querySelector(':scope > Wallet');
+    const bal = sw && sw.hasAttribute('balance') ? (parseInt(sw.getAttribute('balance'), 10) || 0) : (parseInt(srcCamp.getAttribute('money') || '0', 10) || 0);
+    const split = parseInt(sw?.getAttribute('rewarddistribution') || '0', 10) || 0;
+    const safeBal = Math.max(0, Math.min(MAX_MONEY, bal));
+    const dw = ensureOn(dstCamp, 'Wallet');
+    dw.setAttribute('balance', String(safeBal));
+    dw.setAttribute('rewarddistribution', String(Math.max(0, Math.min(100, split))));
+    if (dstCamp.hasAttribute('money')) dstCamp.setAttribute('money', String(safeBal));
+    summary.bank = safeBal;
+  }
+
+  if (opts.cargoPets) {
+    dstCamp.querySelector(':scope > cargo')?.remove();
+    const sc = srcCamp.querySelector(':scope > cargo');
+    if (sc) {
+      const impCargo = mergedDoc.importNode(sc, true);
+      impCargo.querySelectorAll(':scope > item').forEach(it => {
+        it.setAttribute('deliverimmediately', 'false');
+        summary.cargo++;
+      });
+      dstCamp.appendChild(impCargo);
+    }
+    dstCamp.querySelector(':scope > creatures')?.remove();
+    const scr = srcCamp.querySelector(':scope > creatures');
+    if (scr) {
+      const impCr = mergedDoc.importNode(scr, true);
+      summary.pets = impCr.querySelectorAll(':scope > creature').length;
+      dstCamp.appendChild(impCr);
+    }
+  }
+
+  if (opts.recipes) {
+    dstCamp.querySelectorAll(':scope > unlockedrecipe').forEach(r => r.remove());
+    srcCamp.querySelectorAll(':scope > unlockedrecipe').forEach(r => {
+      dstCamp.appendChild(mergedDoc.importNode(r, true));
+      summary.recipes++;
+    });
+  }
+
+  if (opts.factions) {
+    Array.from(dstMeta.children).forEach(d => {
+      if (d.tagName === 'Data' && (d.getAttribute('key') || '').startsWith('reputation.faction.')) d.remove();
+    });
+    Array.from(srcMeta?.children || []).forEach(d => {
+      if (d.tagName === 'Data' && (d.getAttribute('key') || '').startsWith('reputation.faction.')) {
+        dstMeta.appendChild(mergedDoc.importNode(d, true));
+        summary.factions++;
+      }
+    });
+  }
+
+  if (opts.settings) {
+    const scs = srcCamp.querySelector(':scope > campaignsettings');
+    if (scs) {
+      dstCamp.querySelector(':scope > campaignsettings')?.remove();
+      const impCs = mergedDoc.importNode(scs, true);
+      dstCamp.insertBefore(impCs, dstCamp.firstChild);
+      const radVal = impCs.getAttribute('RadiationEnabled');
+      if (radVal) {
+        const dstRad = ensureOn(dstMap, 'Radiation');
+        dstRad.setAttribute('Enabled', radVal);
+      }
+    }
+  }
+
+  // Always sync campaign.location.id to the fresh map's starting location index
+  const freshLocId = dstMap.getAttribute('currentlocation') || '0';
+  let locIdNode = Array.from(dstMeta.children).find(d => d.tagName === 'Data' && d.getAttribute('key') === 'campaign.location.id');
+  if (!locIdNode) {
+    locIdNode = mergedDoc.createElement('Data');
+    locIdNode.setAttribute('key', 'campaign.location.id');
+    locIdNode.setAttribute('type', 'System.Int32');
+    dstMeta.appendChild(locIdNode);
+  }
+  locIdNode.setAttribute('value', String(freshLocId));
+
+  // Sync merged gamesession.xml bytes into mergedArchive
+  const gsBytes = new TextEncoder().encode(serializeDoc(mergedDoc));
+  const gsIdx = mergedArchive.findIndex(f => f.name.toLowerCase().endsWith('gamesession.xml'));
+  if (gsIdx >= 0) mergedArchive[gsIdx].data = gsBytes;
+  else mergedArchive.unshift({ name: 'gamesession.xml', data: gsBytes });
+
+  return { mergedDoc, mergedArchive, summary };
+}
+
+function renderTransplantModal() {
+  const body = document.getElementById('transplantBody');
+  const btn = document.getElementById('btnApplyTransplant');
+  if (!body) return;
+  const src = getTransplantSourceStats();
+  if (btn) btn.disabled = !transplantTarget;
+
+  let dstBlock = '';
+  let warnings = '';
+  if (transplantTarget) {
+    const dGs = transplantTarget.xmlDoc.querySelector('Gamesession');
+    const dCamp = transplantTarget.xmlDoc.querySelector('MultiPlayerCampaign') || transplantTarget.xmlDoc.querySelector('SinglePlayerCampaign');
+    const dMap = dCamp?.querySelector(':scope > map') || transplantTarget.xmlDoc.querySelector('map');
+    const dIsSp = dCamp?.tagName === 'SinglePlayerCampaign';
+    const dLocs = dMap ? dMap.querySelectorAll(':scope > location').length : 0;
+    const dCurId = dMap?.getAttribute('currentlocation') || '0';
+    const dCurLoc = dMap?.querySelector(':scope > location[i="' + CSS.escape(dCurId) + '"]');
+    const dSeed = dGs?.getAttribute('mapseed') || '?';
+
+    if (src.isSp !== dIsSp) {
+      warnings += '<div class="notice warn" style="margin-bottom:8px;font-size:11.5px;">' + ico('warn', 13) + ' <strong>Mode Difference:</strong> Old save is <strong>' + (src.isSp ? 'Singleplayer' : 'Multiplayer') + '</strong> while target save is <strong>' + (dIsSp ? 'Singleplayer' : 'Multiplayer') + '</strong>. Crew/bots will be mapped cleanly into the target\'s format.</div>';
+    }
+    if (transplantOpts.sub && src.subFiles.length === 0) {
+      warnings += '<div class="notice warn" style="margin-bottom:8px;font-size:11.5px;">' + ico('warn', 13) + ' <strong>No .sub files in source:</strong> Your old save was loaded from raw <code>gamesession.xml</code> rather than a <code>.save</code> archive. Barotrauma will spawn a fresh stock hull without your old cabinet items unless you load the <code>.save</code> archive first.</div>';
+    }
+    if (!dIsSp) {
+      const targetBase = transplantTarget.fileName.replace(/\.(save|xml)$/i, '');
+      warnings += '<div class="notice" style="margin-bottom:8px;font-size:11.5px;">' + ico('info', 13) + ' <strong>Multiplayer Players:</strong> ' + (charDoc ? 'Your loaded <code>CharacterData.xml</code> will be auto-renamed to <code>' + esc(targetBase) + '_CharacterData.xml</code> so you can export both files cleanly.' : 'To keep human player levels &amp; gear, also rename your old <code>*_CharacterData.xml</code> to <code>' + esc(targetBase) + '_CharacterData.xml</code> in your Multiplayer save folder.') + '</div>';
+    }
+
+    dstBlock = `<div class="grid-2" style="gap:10px;margin-top:4px;">
+      <div style="padding:10px 12px;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--cyan);font-weight:700;margin-bottom:6px;">CARRYING OVER FROM OLD SAVE</div>
+        <div>Submarine: <strong>${transplantOpts.sub ? esc(src.subName) + ' (' + src.subFiles.length + ' .sub · ' + src.subKb + ' KB)' : 'Keep target starter sub'}</strong></div>
+        <div>Upgrades: <strong>${transplantOpts.upgrades ? src.upgLvls + ' installed levels' : 'Fresh (0)'}</strong></div>
+        <div>Crew / Bots: <strong>${transplantOpts.crew ? src.crewCount + ' character(s)' : 'Keep target starter crew'}</strong></div>
+        <div>Ship Bank: <strong>${transplantOpts.bank ? src.bank.toLocaleString() + ' mk' : 'Keep target bank'}</strong></div>
+        <div>Cargo / Pets / Recipes: <strong>${transplantOpts.cargoPets ? src.cargoCount + ' cargo · ' + src.petsCount + ' pet(s)' : 'Skipped'} · ${transplantOpts.recipes ? src.recipeCount + ' recipe(s)' : '0'}</strong></div>
+      </div>
+      <div style="padding:10px 12px;background:var(--bg-input);border:1px solid var(--emerald);border-radius:6px;font-size:11.5px;">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--emerald);font-weight:700;margin-bottom:6px;">FRESH TARGET MAP SAVE</div>
+        <div>File: <strong>${esc(transplantTarget.fileName)}</strong></div>
+        <div>Mode: <strong>${dIsSp ? 'Singleplayer' : 'Multiplayer'}</strong></div>
+        <div>Map Seed: <code>${esc(dSeed)}</code></div>
+        <div>Stations: <strong>${dLocs} locations</strong></div>
+        <div>Start Outpost: <strong>#${esc(dCurId)} ${esc(getLocDisplayName(dCurLoc))}</strong></div>
+      </div>
+    </div>`;
+  }
+
+  const chk = (key, title, desc) => `<label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;background:var(--bg-input);border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:11.5px;">
+    <input type="checkbox" ${transplantOpts[key] ? 'checked' : ''} onchange="toggleTransplantOpt('${key}', this.checked)" style="width:auto;margin-top:2px;" />
+    <span><strong style="color:var(--text-0);">${title}</strong><br/><span style="color:var(--text-2);font-size:11px;">${desc}</span></span>
+  </label>`;
+
+  body.innerHTML = `<div class="subtitle" style="margin-top:0;">
+      Start a fresh campaign in Barotrauma (save immediately at Outpost #0), then drop that fresh <code>.save</code> below to copy your current vessel, locker contents, upgrades, and crew onto the clean new map. Supports full <strong>Undo (Ctrl+Z)</strong>.
+    </div>
+    <div class="upload-slot ${transplantTarget ? 'loaded' : ''}" style="padding:16px;" onclick="document.getElementById('transplantTargetInput').click()">
+      <div class="slot-title" style="font-size:13px;">${transplantTarget ? ico('check', 15) + ' Target Map Loaded: ' + esc(transplantTarget.fileName) : ico('compass', 15) + ' Drop or Browse Fresh Target .save Here'}</div>
+      <div class="slot-desc" style="font-size:11.5px;">${transplantTarget ? 'Click or drop another .save to replace the target map.' : 'Your currently loaded save (' + esc(loadedFileName || 'campaign') + ') is the source; drop the newly created Barotrauma .save here.'}</div>
+    </div>
+    <div class="grid-2" style="gap:7px;">
+      ${chk('sub', 'Active Sub + .sub Archive Files', src.subName + ' + ' + src.subFiles.length + ' .sub file(s) with lockers, crates & wiring')}
+      ${chk('upgrades', 'Shipyard Upgrades & Tier Mods', src.upgLvls + ' upgrade levels + Retrofit / Iron Storm overrides')}
+      ${chk('crew', 'Crew Roster / AI Bots', src.crewCount + ' saved character(s), skills, talents & gear')}
+      ${chk('bank', 'Ship Bank (&lt;Wallet&gt;)', src.bank.toLocaleString() + ' mk + reward split')}
+      ${chk('cargoPets', 'Cargo Hold & Submarine Pets', src.cargoCount + ' cargo stack(s) + ' + src.petsCount + ' pet(s)')}
+      ${chk('recipes', 'Team Unlocked Recipes', src.recipeCount + ' recipe(s)')}
+      ${chk('factions', 'Faction Reputations (Optional)', 'Carry over all ' + src.facCount + ' faction standings')}
+      ${chk('settings', 'Difficulty Multipliers (Optional)', 'Overwrite target campaignsettings multipliers')}
+    </div>
+    ${warnings}
+    ${dstBlock}`;
+}
+
+function applyCampaignTransplant() {
+  if (!xmlDoc || !transplantTarget) return;
+  try {
+    pushUndoSnapshot('both');
+    const { mergedDoc, mergedArchive, summary } = performCampaignTransplant(xmlDoc, archiveFiles, transplantTarget.xmlDoc, transplantTarget.archiveFiles, transplantOpts);
+    xmlDoc = mergedDoc;
+    archiveFiles = mergedArchive;
+    loadedFileName = transplantTarget.fileName;
+    loadedMode = transplantTarget.mode;
+    const activeSub = getGs()?.getAttribute('submarine') || '';
+    if (activeSub) syncSubTierFromName(activeSub);
+    selectedMapLocIdx = getMap()?.getAttribute('currentlocation') || null;
+    selectedMapConnIdx = null;
+    selectedBotIdx = 0;
+    selectedArchiveIdx = 0;
+    subEditorXmlText = '';
+    const locsWithStores = Array.from(xmlDoc.querySelectorAll('map > location')).filter(l => l.querySelector(':scope > store'));
+    selectedStoreLocIdx = locsWithStores.length ? locsWithStores[0].getAttribute('i') : null;
+    centerMapOnCurrentSub();
+    detectMechanicTalents();
+    isCampaignDirty = true;
+
+    let mpNote = '';
+    if (!isSingleplayer() && charDoc) {
+      const targetBase = loadedFileName.replace(/\.(save|xml)$/i, '');
+      charFileName = targetBase + '_CharacterData.xml';
+      isCharDirty = true;
+      mpNote = ' Also export Players (' + charFileName + ')!';
+    }
+    closeTransplantModal();
+    updateUIStatus();
+    renderActiveTab();
+    showToast('Transplanted onto ' + loadedFileName + ' (' + summary.copiedSubs + ' .sub, ' + summary.copiedCrew + ' crew, ' + summary.copiedUpgrades + ' upgrade keys).' + mpNote);
+  } catch (err) {
+    console.error(err);
+    showToast('Transplant failed: ' + err.message, 'error');
+  }
+}
+
+// Boot Europa Terminal v9
 hydrateStaticIcons();
 buildDatalists();
 syncSettingsUI();

@@ -2536,7 +2536,24 @@ function renderStartScreen(el) {
         <div style="margin-top:8px;">In Multiplayer, Barotrauma saves two files side-by-side: <code>YourCampaign.save</code> and <code>YourCampaign_CharacterData.xml</code>. Drag and drop <strong>both files at once</strong> onto this window. Always keep a backup copy before overwriting!</div>
       </div>
     </details>
+    ${renderChangelogCardHtml('margin-top:16px;')}
   </div>`;
+}
+
+function renderChangelogCardHtml(extraStyle = '') {
+  return `<div class="card" style="${extraStyle}">
+      <div class="card-head">
+        <div class="card-title">${ico('scroll', 13)} Recent Terminal Changelog</div>
+        <span class="badge badge-cyan">v9</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--text-1);line-height:1.5;">
+        <div><strong style="color:var(--text-0);">Campaign Transplant</strong> <span class="badge badge-muted">Campaign · Map</span> — Copy your active sub (including <code>.sub</code> locker items &amp; wiring), upgrades, bank, cargo, pets, and crew onto a freshly generated map <code>.save</code> with full Undo support.</div>
+        <div><strong style="color:var(--text-0);">Reset Station to Unvisited</strong> <span class="badge badge-muted">Europa Map</span> — Clear a visited outpost's visited flag, cached stores, and missions so Barotrauma regenerates its NPCs &amp; vendors on your next visit.</div>
+        <div><strong style="color:var(--text-0);">Offline Bundle Downloader</strong> <span class="badge badge-muted">Settings</span> — Download a standalone <code>.zip</code> (HTML + README + LICENSE) so you can run Europa Terminal locally without an internet connection.</div>
+        <div><strong style="color:var(--text-0);">Verified Afflictions &amp; Home &amp; Harbor DLC</strong> <span class="badge badge-muted">Personnel · DLC</span> — 115+ verified afflictions (Smart Heal preserves positive buffs like <code>highmorale</code>, <code>husksymbiosis</code>, genes &amp; custom mod perks) plus clear <code>H&amp;H DLC</code> badges on Descendants content &amp; plugin XML data.</div>
+        <div><strong style="color:var(--text-0);">Barotrauma Themes &amp; Shipyard QoL</strong> <span class="badge badge-muted">UI · Shipyard</span> — 6 submarine terminal palettes + CRT toggle in the bottom-right dock, live Shipyard Crush Depth meter, and Copy/Import Player XML.</div>
+      </div>
+    </div>`;
 }
 
 let lastDiagIssues = [];
@@ -2600,7 +2617,7 @@ function renderDashboardTab(el) {
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-bottom:16px;">
       <div class="card-head">
         <div class="card-title">${ico('med', 13)} Save Integrity &amp; Sanity Diagnostics</div>
         <span class="badge ${warnCount ? 'badge-amber' : 'badge-emerald'}">${warnCount ? warnCount + ' Advisory' : 'All Checks Passed'}</span>
@@ -2612,6 +2629,8 @@ function renderDashboardTab(el) {
         </div>`).join('') : '<div class="diag-item ok"><span class="diag-msg">' + ico('check', 14) + ' <span>Save structure, Bank bounds, Cargo delivery flags, Map location, Crew status, and Upgrade caps look clean.</span></span></div>'}
       </div>
     </div>
+
+    ${renderChangelogCardHtml()}
   </div>`;
 }
 

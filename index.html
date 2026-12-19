@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <!--
-  EUROPA TERMINAL v9 — Barotrauma Save Editor
-  Created by BigRedCartel
-  100% Offline, Client-Side Single-File Web Application
-  Supports Barotrauma 1.x–1.15+ (Companion Update & Home & Harbor DLC)
+  Barotrauma Save Editor v1.9.2
+  Client-side save editor for Barotrauma (1.x to 1.15+, Companion Update & Home & Harbor DLC)
 -->
 <html lang="en" data-theme="sonar">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="author" content="BigRedCartel" />
-<meta name="description" content="EUROPA TERMINAL — 100% offline client-side Barotrauma (1.x–1.15+ & Home & Harbor DLC) save editor by BigRedCartel. Unpack/repack .save archives, tune Shipyard upgrades, chart Europa, heal limb wounds, and edit Multiplayer CharacterData.xml." />
-<meta property="og:title" content="EUROPA TERMINAL // Barotrauma Save Editor by BigRedCartel" />
-<meta property="og:description" content="100% offline client-side Barotrauma save editor supporting .save archives, .sub files, Shipyard tier overrides & crush depth, Europa Map editing, limb health, SP/MP conversion, Home & Harbor DLC, and Multiplayer CharacterData.xml." />
+<meta name="description" content="Client-side Barotrauma save editor for .save archives, .sub files, Shipyard upgrades, Europa map, crew, and Multiplayer CharacterData.xml." />
+<meta property="og:title" content="Barotrauma Save Editor" />
+<meta property="og:description" content="Client-side Barotrauma save editor for .save archives, .sub files, Shipyard upgrades, Europa map, crew, and Multiplayer CharacterData.xml." />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060c13'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338e4d4' stroke-width='3' opacity='0.45'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%2338e4d4' stroke-width='2.5' opacity='0.7'/%3E%3Cline x1='32' y1='32' x2='48' y2='16' stroke='%2338e4d4' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2338e4d4'/%3E%3C/svg%3E" />
-<title>EUROPA TERMINAL v9 // Barotrauma Save Editor by BigRedCartel</title>
+<title>Barotrauma Save Editor v1.9.2</title>
 <style>
   /* =====================================================================
      BAROTRAUMA SUBMARINE TERMINAL THEMES (6 LORE PALETTES)
@@ -907,8 +904,8 @@
 <body class="crt-fx">
 
 <div class="drop-overlay" id="dropOverlay">
-  <div style="font-size:21px;color:var(--cyan);font-family:var(--font-mono);font-weight:700;letter-spacing:0.06em;">DROP .SAVE, .SUB, GAMESESSION.XML, OR *_CHARACTERDATA.XML</div>
-  <div style="color:var(--text-1);font-size:13.5px;">Drop both your Campaign Save and Multiplayer CharacterData at the same time — or drop a .sub file to inspect or inject it</div>
+  <div style="font-size:20px;color:var(--cyan);font-family:var(--font-mono);font-weight:700;letter-spacing:0.06em;">DROP .SAVE, .SUB, GAMESESSION.XML, OR *_CHARACTERDATA.XML</div>
+  <div style="color:var(--text-1);font-size:13px;">You can drop your campaign save and CharacterData.xml together, or drop a .sub file to inspect it.</div>
 </div>
 
 <div class="app">
@@ -918,8 +915,8 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" opacity="0.5"/><circle cx="12" cy="12" r="4.5" opacity="0.7"/><line x1="12" y1="12" x2="18.5" y2="5.5"/></svg>
       </div>
       <div>
-        <div class="brand-title">EUROPA TERMINAL <span style="font-size:10px;opacity:0.7;">v9</span></div>
-        <div class="brand-sub">BAROTRAUMA SAVE EDITOR · BY BIGREDCARTEL</div>
+        <div class="brand-title">BAROTRAUMA SAVE EDITOR</div>
+        <div class="brand-sub">v1.9.2 · CAMPAIGN &amp; CHARACTERDATA</div>
       </div>
     </div>
 
@@ -941,8 +938,8 @@
       <div class="mode-pill" id="quickModePill" onclick="toggleInputModeQuick()" title="Toggle between Guided Dropdowns and Manual Free-Text">
         <span>INPUT:</span><strong id="quickModeText">DROPDOWNS</strong>
       </div>
-      <button class="btn-icon" onclick="startTutorial(0)" title="Interactive Tutorial &amp; Guide"><span class="ico" data-ico="book"></span></button>
-      <button class="btn-icon" onclick="openSettings()" title="Editor Settings &amp; Credits"><span class="ico" data-ico="gear"></span></button>
+      <button class="btn-icon" onclick="startTutorial(0)" title="Tutorial"><span class="ico" data-ico="book"></span></button>
+      <button class="btn-icon" onclick="openSettings()" title="Settings"><span class="ico" data-ico="gear"></span></button>
     </div>
   </header>
 
@@ -969,13 +966,13 @@
 
       <div class="sidebar-footer">
         <button class="nav-btn" id="btnSidebarTour" onclick="startTutorial(0)" style="border-color:rgba(56,228,212,0.28);background:var(--cyan-dim);color:var(--cyan);">
-          <span class="nav-lbl"><span class="ico" data-ico="book"></span> Tutorial Guide</span>
+          <span class="nav-lbl"><span class="ico" data-ico="book"></span> Tutorial</span>
           <span class="nav-count" id="tourBadge">Optional</span>
         </button>
-        <div class="credit-box">
-          <div>MADE BY <strong>BIGREDCARTEL</strong></div>
-          <div style="font-size:9.5px;opacity:0.85;">Europa Terminal v9 · 100% Offline</div>
-        </div>
+        <button class="nav-btn" id="btnSidebarCredits" onclick="openCreditsModal()">
+          <span class="nav-lbl"><span class="ico" data-ico="info"></span> Credits</span>
+          <span class="nav-count">v1.9.2</span>
+        </button>
       </div>
     </aside>
 
@@ -1013,7 +1010,7 @@
       <div class="toggle-row">
         <div>
           <div style="font-weight:600;">Field Input Mode</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Guided Dropdowns (categorized vanilla &amp; DLC items) vs. Manual Free-Text (for modded IDs).</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Use dropdown lists for vanilla/DLC items or free-text for modded IDs.</div>
         </div>
         <select id="setInputMode" style="width:170px;" onchange="updateSetting('inputMode', this.value)">
           <option value="dropdown">Guided Dropdowns</option>
@@ -1022,50 +1019,50 @@
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">Autocomplete Hints in Manual Mode</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Offer vanilla ID suggestions while still letting you type any custom value.</div>
+          <div style="font-weight:600;">Autocomplete in Manual Mode</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Suggest vanilla IDs while still letting you type custom values.</div>
         </div>
         <label class="switch"><input type="checkbox" id="setManualDatalist" onchange="updateSetting('manualDatalist', this.checked)" /><span class="track"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">Enforce Vanilla Upgrade Tier &amp; Class Caps</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Clamp Shipyard upgrades to Tier 1/2/3 &amp; Class bonuses. Vanilla Barotrauma clamps upgrades on round start unless modded or tier overrides are written.</div>
+          <div style="font-weight:600;">Enforce Vanilla Upgrade Caps</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Match vanilla Tier 1-3 and class limits (the game clamps higher levels unless modded or overridden).</div>
         </div>
         <label class="switch"><input type="checkbox" id="setEnforceTierCaps" onchange="updateSetting('enforceTierCaps', this.checked)" /><span class="track"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">Auto-Sync Retrofit / Iron Storm Metadata Keys</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Write <code>tiermodifiers.increasewallhealth</code> (+1 Hull Tier) and <code>tiermodifieroverride</code> (Tier 3 All) when toggling Retrofit/Iron Storm so the game honors higher-tier upgrades on load.</div>
+          <div style="font-weight:600;">Sync Retrofit / Iron Storm Keys</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Write <code>tiermodifiers.increasewallhealth</code> and <code>tiermodifieroverride</code> when toggled so higher tiers stick in-game.</div>
         </div>
         <label class="switch"><input type="checkbox" id="setAutoSyncTierMods" onchange="updateSetting('autoSyncTierModifiers', this.checked)" /><span class="track"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">Show Raw XML Upgrade Keys in Shipyard</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Display internal metadata keys under Shipyard module descriptions.</div>
+          <div style="font-weight:600;">Show Raw XML Upgrade Keys</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Display internal metadata keys under each Shipyard upgrade.</div>
         </div>
         <label class="switch"><input type="checkbox" id="setShowRawKeys" onchange="updateSetting('showRawUpgradeKeys', this.checked)" /><span class="track"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">Allow Uncapped Crew Skills (&gt;100)</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Permit typing skill levels above vanilla 100 (up to 999).</div>
+          <div style="font-weight:600;">Allow Uncapped Skills (&gt;100)</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Allow skill values up to 999 instead of stopping at 100.</div>
         </div>
         <label class="switch"><input type="checkbox" id="setUncappedSkills" onchange="updateSetting('uncappedSkills', this.checked)" /><span class="track"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">Submarine Terminal CRT Scanlines &amp; Grid</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Subtle Barotrauma nav-terminal visual overlay. Disable for a flat solid background.</div>
+          <div style="font-weight:600;">CRT Scanlines &amp; Grid</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Toggle the background scanline and grid overlay.</div>
         </div>
         <label class="switch"><input type="checkbox" id="setCrtEffects" onchange="updateSetting('crtEffects', this.checked)" /><span class="track"></span></label>
       </div>
       <div class="toggle-row">
         <div>
-          <div style="font-weight:600;">XML Export Formatting</div>
-          <div style="font-size:11.5px;color:var(--text-2);">Compact matches Barotrauma's native output; Pretty-Printed adds clean indentation.</div>
+          <div style="font-weight:600;">XML Export Format</div>
+          <div style="font-size:11.5px;color:var(--text-2);">Compact matches Barotrauma's default output; Pretty adds indentation.</div>
         </div>
         <select id="setXmlFormat" style="width:170px;" onchange="updateSetting('xmlFormat', this.value)">
           <option value="compact">Compact (Vanilla)</option>
@@ -1074,28 +1071,22 @@
       </div>
       <div style="margin-top:4px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--amber);display:flex;flex-direction:column;gap:9px;">
         <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:6px;"><span class="ico" data-ico="download"></span> DOWNLOAD STANDALONE OFFLINE COPY</div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:6px;"><span class="ico" data-ico="download"></span> DOWNLOAD LOCAL OFFLINE COPY</div>
           <div style="font-size:11.5px;color:var(--text-1);margin-top:4px;line-height:1.5;">
-            Save the complete editor bundle (<code>europa-terminal.html</code>, <code>README.md</code>, and <code>LICENSE</code>) directly to your computer.
-            <strong style="color:var(--text-0);">Important: Only the copy you download to your computer can be opened and used offline without an internet connection.</strong>
-            <span style="color:var(--text-2);"> The hosted website still processes your saves 100% locally in your browser, but requires internet to open the page.</span>
+            Downloads <code>barotrauma-save-editor.html</code>, <code>README.md</code>, and <code>LICENSE</code>.
+            <strong style="color:var(--text-0);">Only the downloaded local copy can be opened and used without an internet connection.</strong>
+            <span style="color:var(--text-2);"> The web version edits files locally in your browser, but still needs internet to load the page.</span>
           </div>
         </div>
         <div class="row" style="gap:8px;">
-          <button class="btn-amber btn-sm" id="btnDownloadOfflineZip" onclick="downloadOfflineBundle()"><span class="ico" data-ico="archive"></span> Download Offline Bundle (.zip)</button>
-          <button class="btn-sm" id="btnDownloadOfflineHtml" onclick="downloadOfflineHtmlOnly()"><span class="ico" data-ico="download"></span> Download HTML Only</button>
+          <button class="btn-amber btn-sm" id="btnDownloadOfflineZip" onclick="downloadOfflineBundle()"><span class="ico" data-ico="archive"></span> Download Bundle (.zip)</button>
+          <button class="btn-sm" id="btnDownloadOfflineHtml" onclick="downloadOfflineHtmlOnly()"><span class="ico" data-ico="download"></span> HTML Only</button>
         </div>
-      </div>
-      <div style="margin-top:4px;padding:12px 14px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--cyan-dim),var(--bg-input));border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cyan);">EUROPA TERMINAL v9 · MADE BY BIGREDCARTEL</div>
-          <div style="font-size:11.5px;color:var(--text-1);margin-top:2px;">100% client-side Barotrauma 1.x–1.15+ (Companion Update &amp; Home &amp; Harbor DLC) save editor. Your save files never leave your device.</div>
-        </div>
-        <button class="btn-primary btn-sm" onclick="closeSettings(); startTutorial(0);"><span class="ico" data-ico="book"></span> Launch Tutorial</button>
       </div>
     </div>
     <div class="modal-foot">
       <button onclick="resetSettings()">Reset Defaults</button>
+      <button onclick="closeSettings(); startTutorial(0);"><span class="ico" data-ico="book"></span> Tutorial</button>
       <button class="btn-primary" onclick="closeSettings()">Done</button>
     </div>
   </div>
@@ -1137,7 +1128,7 @@
 <div class="modal-backdrop" id="transplantModal" onclick="if(event.target===this) closeTransplantModal()">
   <div class="modal" style="max-width:720px;">
     <div class="modal-head">
-      <h3><span class="ico" data-ico="swap"></span> CAMPAIGN TRANSPLANT // NEW MAP MIGRATION</h3>
+      <h3><span class="ico" data-ico="swap"></span> CAMPAIGN TRANSPLANT</h3>
       <button class="btn-sm" onclick="closeTransplantModal()"><span class="ico" data-ico="x"></span></button>
     </div>
     <input type="file" id="transplantTargetInput" accept=".save,.xml" style="display:none" />
@@ -1145,6 +1136,32 @@
     <div class="modal-foot" id="transplantFoot">
       <button onclick="closeTransplantModal()">Cancel</button>
       <button class="btn-primary" id="btnApplyTransplant" disabled onclick="applyCampaignTransplant()"><span class="ico" data-ico="check"></span> Apply Transplant</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREDITS MODAL -->
+<div class="modal-backdrop" id="creditsModal" onclick="if(event.target===this) closeCreditsModal()">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <h3><span class="ico" data-ico="info"></span> CREDITS</h3>
+      <button class="btn-sm" onclick="closeCreditsModal()"><span class="ico" data-ico="x"></span></button>
+    </div>
+    <div class="modal-body" style="gap:12px;">
+      <div style="padding:12px 14px;background:var(--bg-input);border:1px solid var(--border-bright);border-radius:var(--radius-sm);">
+        <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cyan);margin-bottom:5px;">BAROTRAUMA &amp; ITS CREATORS</div>
+        <div style="font-size:12.5px;color:var(--text-1);line-height:1.55;">
+          Huge thanks to <strong style="color:var(--text-0);">FakeFish</strong>, <strong style="color:var(--text-0);">Undertow Games</strong>, and <strong style="color:var(--text-0);">Daedalic Entertainment</strong> for making Barotrauma and supporting the game with open source access and modding tools. This tool only exists because of the awesome game they built.
+        </div>
+      </div>
+      <div style="padding:12px 14px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;color:var(--text-1);line-height:1.55;">
+        <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-0);margin-bottom:4px;">BAROTRAUMA SAVE EDITOR v1.9.2</div>
+        <div>Put together by <strong>BigRedCartel</strong>, made with the assistance of AI.</div>
+        <div style="margin-top:6px;color:var(--text-2);font-size:11.5px;">MIT License. Unofficial fan project, not affiliated with or endorsed by FakeFish, Undertow Games, or Daedalic Entertainment.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="closeCreditsModal()">Close</button>
     </div>
   </div>
 </div>
@@ -1289,7 +1306,7 @@ function renderThemeDock() {
 }
 
 /* ============================================================================
-   1. BAROTRAUMA 1.0–1.15.x + COMPANION + HOME & HARBOR DLC KNOWLEDGE BASE
+   1. BAROTRAUMA 1.0-1.15+ + COMPANION + HOME & HARBOR DLC KNOWLEDGE BASE
    ============================================================================ */
 const MAX_MONEY = 1073741823; // CampaignMode.MaxMoney = int.MaxValue / 2
 const MAX_ADDITIONAL_TALENT_POINTS = 100; // CharacterInfo.MaxAdditionalTalentPoints
@@ -1299,29 +1316,29 @@ const DLC_BADGE_HTML = '<span class="badge badge-dlc" title="Strictly requires t
 
 const VANILLA_SUBS = [
   // Tier 1 (Base Game + Free Companion Update)
-  { name: 'Barsuk', tier: 1, cls: 'Attack', dlc: null, desc: 'A compact, rugged Tier 1 attack submarine built for tight caverns and scrappy crews.' },
-  { name: 'Dugong', tier: 1, cls: 'Scout', dlc: null, desc: 'A reliable, economical Tier 1 scout vessel favored by new captains across the Cold Caverns.' },
-  { name: 'Orca', tier: 1, cls: 'Scout', dlc: null, desc: 'A fast, streamlined Tier 1 scout with strong battery reserves and quick maneuverability.' },
-  { name: 'Camel', tier: 1, cls: 'Transport', dlc: null, desc: 'A hump-backed Tier 1 freighter with generous cargo capacity and dual ballast tanks.' },
-  { name: 'Mule', tier: 1, cls: 'Transport', dlc: null, desc: 'A dependable Tier 1 starter transport (free v1.15 Companion Update) built for cargo hauls and salvage runs.' },
+  { name: 'Barsuk', tier: 1, cls: 'Attack', dlc: null, desc: 'Compact Tier 1 attack submarine for tight caverns and small crews.' },
+  { name: 'Dugong', tier: 1, cls: 'Scout', dlc: null, desc: 'Economical Tier 1 starter scout suited for the Cold Caverns.' },
+  { name: 'Orca', tier: 1, cls: 'Scout', dlc: null, desc: 'Fast Tier 1 scout with extra battery capacity and quick handling.' },
+  { name: 'Camel', tier: 1, cls: 'Transport', dlc: null, desc: 'Tier 1 freighter with large cargo storage and dual ballast tanks.' },
+  { name: 'Mule', tier: 1, cls: 'Transport', dlc: null, desc: 'Tier 1 transport (v1.15 Companion Update) built for cargo runs and salvage.' },
   // Tier 2
-  { name: 'Wallaby', tier: 2, cls: 'Attack', dlc: null, desc: 'A compact Tier 2 attack submarine (free v1.15 Companion Update) packing heavy firepower and full fabrication.' },
-  { name: 'Azimuth', tier: 2, cls: 'Scout', dlc: null, desc: 'An agile high-speed Tier 2 scout prioritizing engine thrust and battery-assisted sprints.' },
-  { name: 'Herja', tier: 2, cls: 'Attack', dlc: null, desc: 'A versatile Tier 2 attack submarine with balanced firepower, forward gunnery, and solid hull integrity.' },
-  { name: 'Humpback', tier: 2, cls: 'Attack', dlc: null, desc: 'A heavily armed Tier 2 attack vessel with onboard fabrication and demanding reactor load.' },
-  { name: 'Typhon', tier: 2, cls: 'Attack', dlc: null, desc: 'An imposing Tier 2 heavy attack submarine built for deep-sea combat and sustained engagements.' },
-  { name: 'Orca2', tier: 2, cls: 'Scout', dlc: null, desc: 'An upgraded Tier 2 scout with expanded fabrication, research space, and superior cruising speed.' },
-  { name: 'R-29', tier: 2, cls: 'Transport', dlc: null, desc: 'A massive Tier 2 cargo transport with spacious decks and dedicated engineering bays.' },
-  { name: 'DTV Logistical Supremacy', tier: 2, cls: 'Transport', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 2 deep-sea logistics transport built for high-volume colony supply.' },
-  { name: 'DAV Knuckleduster', tier: 2, cls: 'Attack', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 2 brawler attack submarine with dense close-range turret coverage.' },
+  { name: 'Wallaby', tier: 2, cls: 'Attack', dlc: null, desc: 'Compact Tier 2 attack sub (v1.15 Companion Update) with solid firepower and full crafting.' },
+  { name: 'Azimuth', tier: 2, cls: 'Scout', dlc: null, desc: 'High-speed Tier 2 scout focused on engine thrust and battery sprints.' },
+  { name: 'Herja', tier: 2, cls: 'Attack', dlc: null, desc: 'Balanced Tier 2 attack sub with forward gunnery and sturdy hull layout.' },
+  { name: 'Humpback', tier: 2, cls: 'Attack', dlc: null, desc: 'Heavily armed Tier 2 attack sub with full crafting and high reactor load.' },
+  { name: 'Typhon', tier: 2, cls: 'Attack', dlc: null, desc: 'Heavy Tier 2 combat submarine built for tough deep-sea fights.' },
+  { name: 'Orca2', tier: 2, cls: 'Scout', dlc: null, desc: 'Upgraded Tier 2 scout with full fabrication and high cruising speed.' },
+  { name: 'R-29', tier: 2, cls: 'Transport', dlc: null, desc: 'Large Tier 2 cargo transport with spacious engineering and storage decks.' },
+  { name: 'DTV Logistical Supremacy', tier: 2, cls: 'Transport', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 2 cargo transport built for colony supply runs.' },
+  { name: 'DAV Knuckleduster', tier: 2, cls: 'Attack', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 2 attack sub with close-range turret coverage.' },
   // Tier 3
-  { name: 'Typhon2', tier: 3, cls: 'Attack', dlc: null, desc: 'A formidable Tier 3 deep-diver attack submarine equipped for the Hydrothermal Wastes.' },
-  { name: 'Kastrull', tier: 3, cls: 'Attack', dlc: null, desc: 'A Tier 3 attack vessel featuring a detachable drone shuttle and heavy weapon hardpoints.' },
-  { name: 'Winterhalter', tier: 3, cls: 'Scout', dlc: null, desc: 'A premier Tier 3 research and scout submarine with a built-in research station and drone.' },
-  { name: 'Remora', tier: 3, cls: 'Scout', dlc: null, desc: 'A sleek Tier 3 deep-sea scout with an integrated shuttle and high-efficiency electrical systems.' },
-  { name: 'Berilia', tier: 3, cls: 'Transport', dlc: null, desc: 'A colossal Tier 3 deep-sea transport capable of hauling immense cargo through the Abyss.' },
-  { name: 'DSV Moral Compass', tier: 3, cls: 'Scout', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 3 deep-sea scout featured in the Descendants storyline.' },
-  { name: 'DAV Disproportionate Escalation', tier: 3, cls: 'Attack', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 3 heavy assault submarine packing overwhelming turret firepower.' }
+  { name: 'Typhon2', tier: 3, cls: 'Attack', dlc: null, desc: 'Heavy Tier 3 attack submarine built for the Hydrothermal Wastes.' },
+  { name: 'Kastrull', tier: 3, cls: 'Attack', dlc: null, desc: 'Tier 3 attack submarine with a detachable drone shuttle and heavy turrets.' },
+  { name: 'Winterhalter', tier: 3, cls: 'Scout', dlc: null, desc: 'Tier 3 research scout with an onboard research station and drone.' },
+  { name: 'Remora', tier: 3, cls: 'Scout', dlc: null, desc: 'Tier 3 deep-sea scout with a built-in shuttle and efficient power systems.' },
+  { name: 'Berilia', tier: 3, cls: 'Transport', dlc: null, desc: 'Huge Tier 3 transport built for maximum cargo hauling into the Abyss.' },
+  { name: 'DSV Moral Compass', tier: 3, cls: 'Scout', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 3 deep-sea scout.' },
+  { name: 'DAV Disproportionate Escalation', tier: 3, cls: 'Attack', dlc: 'hh', desc: '[Home & Harbor DLC] Descendants Tier 3 heavy assault sub with dense turret arcs.' }
 ];
 
 const SHIPYARD_CATEGORIES = [
@@ -1589,7 +1606,7 @@ const AFFLICTION_DB = {
   stun: { name: 'Stun', kind: 'debuff', desc: 'Temporary incapacitation' },
   concussion: { name: 'Concussion', kind: 'debuff', desc: 'Blurred vision & nausea from head trauma' },
   psychosis: { name: 'Psychosis', kind: 'debuff', desc: 'Fake fires, leaks & creature hallucinations' },
-  hallucinating: { name: 'Vertigo (Hallucinating)', kind: 'debuff', desc: 'Renamed to Vertigo in v1.15 — severe screen distortion' },
+  hallucinating: { name: 'Vertigo (Hallucinating)', kind: 'debuff', desc: 'Renamed to Vertigo in v1.15; causes severe screen distortion' },
   watchersgaze: { name: "Watcher's Gaze", kind: 'debuff', desc: 'Psychosis, nausea & vertigo from Abyssal Watcher' },
   watcher_gaze: { name: "Watcher's Gaze", kind: 'debuff', desc: 'Psychosis, nausea & vertigo from Abyssal Watcher' },
   anesthesia: { name: 'Anesthesia', kind: 'debuff', desc: 'Heavy sedation / unconsciousness' },
@@ -1660,7 +1677,7 @@ function classifyAffliction(id, limbIdx = -1) {
   if (limbIdx >= 0) {
     return { name: id, kind: 'severe', desc: 'Limb-specific injury (cleared by Smart Heal)' };
   }
-  return { name: id, kind: 'unknown', desc: 'Custom / Modded / DLC affliction — preserved by Smart Heal (use Clear All or X to remove)' };
+  return { name: id, kind: 'unknown', desc: 'Custom, modded, or DLC affliction. Kept by Smart Heal (use Clear All or X to remove).' };
 }
 function shouldSmartHealClear(id, limbIdx = -1) {
   const info = classifyAffliction(id, limbIdx);
@@ -1769,7 +1786,7 @@ let selectedMapLocIdx = null, selectedMapConnIdx = null;
 
 function loadSettings() {
   try {
-    const raw = localStorage.getItem('europa_terminal_v9') || localStorage.getItem('europa_terminal_v8') || localStorage.getItem('europa_terminal_v7') || localStorage.getItem('europa_terminal_v4');
+    const raw = localStorage.getItem('baro_save_editor_settings') || localStorage.getItem('europa_terminal_v9') || localStorage.getItem('europa_terminal_v8') || localStorage.getItem('europa_terminal_v7') || localStorage.getItem('europa_terminal_v4');
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw);
     if (parsed.autoSyncHullTier !== undefined && parsed.autoSyncTierModifiers === undefined) {
@@ -1778,7 +1795,7 @@ function loadSettings() {
     return { ...DEFAULT_SETTINGS, ...parsed };
   } catch { return { ...DEFAULT_SETTINGS }; }
 }
-function saveSettings() { try { localStorage.setItem('europa_terminal_v9', JSON.stringify(settings)); } catch {} }
+function saveSettings() { try { localStorage.setItem('baro_save_editor_settings', JSON.stringify(settings)); } catch {} }
 function updateSetting(k, v) { settings[k] = v; saveSettings(); syncSettingsUI(); renderActiveTab(); }
 function resetSettings() { settings = { ...DEFAULT_SETTINGS }; saveSettings(); syncSettingsUI(); renderThemeDock(); renderActiveTab(); showToast('Settings reset to defaults'); }
 function syncSettingsUI() {
@@ -1803,6 +1820,8 @@ function toggleInputModeQuick() {
 }
 function openSettings() { syncSettingsUI(); document.getElementById('settingsModal').classList.add('open'); }
 function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+function openCreditsModal() { document.getElementById('creditsModal')?.classList.add('open'); }
+function closeCreditsModal() { document.getElementById('creditsModal')?.classList.remove('open'); }
 
 // Exact CharacterInfo.cs XP <-> Level Math:
 // ExperienceRequiredPerLevel(level) = 450 + 500 * level => Cumulative = 250*L^2 + 200*L
@@ -1997,7 +2016,7 @@ async function packBarotraumaSave(files) {
   const entries = files.map(f => {
     const cleanName = String(f.name || '').replace(/\\/g, '/');
     if (cleanName.length === 0 || cleanName.length > 255) {
-      throw new Error('Archive entry name must be 1–255 chars: ' + cleanName);
+      throw new Error('Archive entry name must be 1-255 chars: ' + cleanName);
     }
     const nb = new Uint8Array(cleanName.length * 2);
     const dv = new DataView(nb.buffer);
@@ -2329,7 +2348,7 @@ function runSaveDiagnostics() {
     }
     const bank = getBankBalance();
     if (bank > MAX_MONEY || bank < 0) {
-      issues.push({ level: 'error', msg: 'Ship Bank balance (' + bank + ') is out of Barotrauma 32-bit safe bounds (0–' + MAX_MONEY.toLocaleString() + ').', fixLabel: 'Clamp Safe', act: () => { pushUndoSnapshot('campaign'); setBankBalance(bank); updateUIStatus(); renderActiveTab(); } });
+      issues.push({ level: 'error', msg: 'Ship Bank balance (' + bank + ') is out of Barotrauma 32-bit safe bounds (0-' + MAX_MONEY.toLocaleString() + ').', fixLabel: 'Clamp Safe', act: () => { pushUndoSnapshot('campaign'); setBankBalance(bank); updateUIStatus(); renderActiveTab(); } });
     }
     if (loadedMode === 'save' && activeSub) {
       const hasSubFile = archiveFiles.some(f => f.name.toLowerCase().endsWith(activeSub.toLowerCase() + '.sub'));
@@ -2364,7 +2383,7 @@ function runSaveDiagnostics() {
     }
     const hostileFacs = getAllFactionEntries().filter(f => f.val < -60);
     if (hostileFacs.length) {
-      issues.push({ level: 'warn', msg: 'Hostile standing (< -60) with ' + hostileFacs.map(f => f.name).join(', ') + ' — outpost security will attack on sight.', fixLabel: 'Edit Factions', act: () => switchTab('factions') });
+      issues.push({ level: 'warn', msg: 'Hostile standing (< -60) with ' + hostileFacs.map(f => f.name).join(', ') + '. Outpost security will attack on sight.', fixLabel: 'Edit Factions', act: () => switchTab('factions') });
     }
     const deadCrew = getCrewChars().filter(c => isXmlTrue(c.getAttribute('permanentlydead')));
     if (deadCrew.length) {
@@ -2468,7 +2487,7 @@ function fallbackCopy(text, label) {
   ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); showToast('Copied ' + label + ' to clipboard'); }
-  catch { showToast('Copy failed — select manually', 'warn'); }
+  catch { showToast('Copy failed. Select the text manually.', 'warn'); }
   ta.remove();
 }
 
@@ -2506,34 +2525,33 @@ function renderStartScreen(el) {
   const spPath = '%LocalAppData%\\Daedalic Entertainment GmbH\\Barotrauma';
   el.innerHTML = `<div class="hero">
     <div class="hero-header">
-      <div class="hero-credit-pill">${ico('anchor', 12)} MADE BY BIGREDCARTEL · 100% OFFLINE &amp; CLIENT-SIDE</div>
-      <h1>EUROPA <span>TERMINAL</span> <span style="font-size:15px;opacity:0.7;">v9</span></h1>
-      <p>Submarine terminal save editor for Barotrauma 1.x–1.15+ (Companion Update &amp; Home &amp; Harbor DLC). Unpack &amp; repack <code>.save</code> archives, tune Shipyard upgrades &amp; crush depth, chart Europa, heal limb wounds, convert SP ↔ MP saves, and edit Multiplayer <code>CharacterData.xml</code>.</p>
+      <h1>BAROTRAUMA <span>SAVE EDITOR</span> <span style="font-size:15px;opacity:0.7;">v1.9.2</span></h1>
+      <p>Edit <code>.save</code> archives, <code>.sub</code> files, Shipyard upgrades, Europa map, crew, and Multiplayer <code>CharacterData.xml</code> directly in your browser. Supports Barotrauma 1.x to 1.15+ and Home &amp; Harbor DLC.</p>
     </div>
     <div class="grid-2" style="margin-bottom:18px;">
       <div class="upload-slot ${xmlDoc ? 'loaded' : ''}" onclick="document.getElementById('fileInputAny').click()">
         <div class="slot-icon">${ico('sub', 26)}</div>
         <div class="slot-title">1. Campaign Save (.save, .sub, or gamesession.xml)</div>
-        <div class="slot-desc">Drop your <code>YourCampaign.save</code> archive, unpacked <code>gamesession.xml</code>, or standalone <code>.sub</code> here.</div>
+        <div class="slot-desc">Drop your <code>.save</code> archive, <code>gamesession.xml</code>, or a <code>.sub</code> file here.</div>
         <button class="btn-primary btn-sm" type="button">${ico('folder', 13)} Browse .save / .xml / .sub</button>
       </div>
       <div class="upload-slot ${charDoc ? 'loaded' : ''}" onclick="document.getElementById('fileInputChar').click()">
         <div class="slot-icon">${ico('users', 26)}</div>
         <div class="slot-title">2. Multiplayer Players (Optional)</div>
-        <div class="slot-desc">${charDoc ? 'Loaded: <code>' + esc(charFileName) + '</code>' : 'Drop <code>YourCampaign_CharacterData.xml</code> to edit human players, wallets, levels, talents, limbs &amp; gear.'}</div>
+        <div class="slot-desc">${charDoc ? 'Loaded: <code>' + esc(charFileName) + '</code>' : 'Drop <code>*_CharacterData.xml</code> to edit player wallets, levels, talents, health, and gear.'}</div>
         <button class="btn-emerald btn-sm" type="button">${ico(charDoc ? 'check' : 'folder', 13)} ${charDoc ? 'Replace CharacterData.xml' : 'Browse CharacterData.xml'}</button>
       </div>
     </div>
     <div class="row" style="justify-content:center;gap:10px;margin-bottom:18px;">
-      <button class="btn-amber" style="padding:10px 18px;font-size:13px;" onclick="loadDemoAll()">${ico('flask', 15)} Load Built-In Demo Campaign + Players</button>
-      <button class="btn-primary" style="padding:10px 18px;font-size:13px;" onclick="startTutorial(0)">${ico('book', 15)} Start Interactive Tutorial (Optional)</button>
+      <button class="btn-amber" style="padding:10px 18px;font-size:13px;" onclick="loadDemoAll()">${ico('flask', 15)} Load Demo Save</button>
+      <button class="btn-primary" style="padding:10px 18px;font-size:13px;" onclick="startTutorial(0)">${ico('book', 15)} Start Tutorial</button>
     </div>
     <details class="help-tip" open>
-      <summary>${ico('info', 14)} Where are my Barotrauma save files located?</summary>
+      <summary>${ico('info', 14)} Where are my Barotrauma save files?</summary>
       <div class="tip-body">
         <div class="path-row"><strong>Windows (Multiplayer):</strong> <code>${esc(mpPath)}</code> <button class="btn-sm" onclick="copyTextToClipboard(String.raw\`${mpPath}\`, 'Multiplayer path')">${ico('copy', 12)} Copy</button></div>
         <div class="path-row"><strong>Windows (Singleplayer):</strong> <code>${esc(spPath)}</code> <button class="btn-sm" onclick="copyTextToClipboard(String.raw\`${spPath}\`, 'Singleplayer path')">${ico('copy', 12)} Copy</button></div>
-        <div style="margin-top:8px;">In Multiplayer, Barotrauma saves two files side-by-side: <code>YourCampaign.save</code> and <code>YourCampaign_CharacterData.xml</code>. Drag and drop <strong>both files at once</strong> onto this window. Always keep a backup copy before overwriting!</div>
+        <div style="margin-top:8px;">In Multiplayer, Barotrauma saves <code>YourCampaign.save</code> and <code>YourCampaign_CharacterData.xml</code> side-by-side. You can drop both at once. Always keep a backup before overwriting.</div>
       </div>
     </details>
     ${renderChangelogCardHtml('margin-top:16px;')}
@@ -2543,15 +2561,15 @@ function renderStartScreen(el) {
 function renderChangelogCardHtml(extraStyle = '') {
   return `<div class="card" style="${extraStyle}">
       <div class="card-head">
-        <div class="card-title">${ico('scroll', 13)} Recent Terminal Changelog</div>
-        <span class="badge badge-cyan">v9</span>
+        <div class="card-title">${ico('scroll', 13)} Recent Changes</div>
+        <span class="badge badge-cyan">v1.9.2</span>
       </div>
-      <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--text-1);line-height:1.5;">
-        <div><strong style="color:var(--text-0);">Campaign Transplant</strong> <span class="badge badge-muted">Campaign · Map</span> — Copy your active sub (including <code>.sub</code> locker items &amp; wiring), upgrades, bank, cargo, pets, and crew onto a freshly generated map <code>.save</code> with full Undo support.</div>
-        <div><strong style="color:var(--text-0);">Reset Station to Unvisited</strong> <span class="badge badge-muted">Europa Map</span> — Clear a visited outpost's visited flag, cached stores, and missions so Barotrauma regenerates its NPCs &amp; vendors on your next visit.</div>
-        <div><strong style="color:var(--text-0);">Offline Bundle Downloader</strong> <span class="badge badge-muted">Settings</span> — Download a standalone <code>.zip</code> (HTML + README + LICENSE) so you can run Europa Terminal locally without an internet connection.</div>
-        <div><strong style="color:var(--text-0);">Verified Afflictions &amp; Home &amp; Harbor DLC</strong> <span class="badge badge-muted">Personnel · DLC</span> — 115+ verified afflictions (Smart Heal preserves positive buffs like <code>highmorale</code>, <code>husksymbiosis</code>, genes &amp; custom mod perks) plus clear <code>H&amp;H DLC</code> badges on Descendants content &amp; plugin XML data.</div>
-        <div><strong style="color:var(--text-0);">Barotrauma Themes &amp; Shipyard QoL</strong> <span class="badge badge-muted">UI · Shipyard</span> — 6 submarine terminal palettes + CRT toggle in the bottom-right dock, live Shipyard Crush Depth meter, and Copy/Import Player XML.</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text-1);line-height:1.5;">
+        <div><strong style="color:var(--text-0);">Campaign Transplant</strong> <span class="badge badge-muted">Campaign · Map</span>: Copy your sub (including <code>.sub</code> lockers and wiring), upgrades, bank, cargo, pets, and crew onto a fresh map save.</div>
+        <div><strong style="color:var(--text-0);">Reset Station to Unvisited</strong> <span class="badge badge-muted">Europa Map</span>: Clear a visited station's visited flag, stores, and missions so NPCs and vendors regenerate on your next visit.</div>
+        <div><strong style="color:var(--text-0);">Local Offline Download</strong> <span class="badge badge-muted">Settings</span>: Download a <code>.zip</code> copy (HTML, README, LICENSE) to run locally without internet.</div>
+        <div><strong style="color:var(--text-0);">Afflictions &amp; Home &amp; Harbor</strong> <span class="badge badge-muted">Personnel · DLC</span>: Fixed positive buffs like <code>highmorale</code> so Smart Heal keeps them, and added <code>H&amp;H DLC</code> labels for Descendants content.</div>
+        <div><strong style="color:var(--text-0);">Themes &amp; Shipyard</strong> <span class="badge badge-muted">UI · Shipyard</span>: Added 6 color themes, a CRT toggle, a Crush Depth estimate in the Shipyard, and Copy/Import Player XML.</div>
       </div>
     </div>`;
 }
@@ -2716,7 +2734,7 @@ function renderCampaignTab(el) {
     <div class="card" style="margin-bottom:16px;">
       <div class="card-head"><div class="card-title">${ico('sliders', 14)} Campaign Multipliers &amp; Rules</div><span class="badge badge-muted">Preset: ${esc(cs?.getAttribute('PresetName') || cs?.getAttribute('presetname') || 'Custom')}</span></div>
       <div class="grid-4">
-        <div class="field"><label>Max Active Missions <span class="hint">1–10</span></label><input type="number" min="1" max="10" value="${esc(cs?.getAttribute('MaxMissionCount') || 2)}" onchange="pushUndoSnapshot('campaign'); setCsAttr('MaxMissionCount', Math.max(1, Math.min(10, parseInt(this.value,10)||2)));" /></div>
+        <div class="field"><label>Max Active Missions <span class="hint">1-10</span></label><input type="number" min="1" max="10" value="${esc(cs?.getAttribute('MaxMissionCount') || 2)}" onchange="pushUndoSnapshot('campaign'); setCsAttr('MaxMissionCount', Math.max(1, Math.min(10, parseInt(this.value,10)||2)));" /></div>
         <div class="field"><label>World Hostility</label>${renderFlexInput({ value: cs?.getAttribute('WorldHostility') || 'Medium', options: ['Low', 'Medium', 'High', 'Hellish'], onchange: "pushUndoSnapshot('campaign'); setCsAttr('WorldHostility',this.value);" })}</div>
         <div class="field"><label>Patdown Probability</label>${renderFlexInput({ value: cs?.getAttribute('PatdownProbability') || 'Medium', options: ['Off', 'Low', 'Medium', 'High'], onchange: "pushUndoSnapshot('campaign'); setCsAttr('PatdownProbability',this.value);" })}</div>
         <div class="field"><label>Start Item Set</label>${renderFlexInput({ value: cs?.getAttribute('StartItemSet') || 'normal', options: ['easy', 'normal', 'hard'], onchange: "pushUndoSnapshot('campaign'); setCsAttr('StartItemSet',this.value);" })}</div>
@@ -2772,7 +2790,7 @@ function renderCampaignTab(el) {
               <strong style="font-family:var(--font-mono);color:var(--cyan);">&lt;${esc(node.tagName)}&gt;</strong>
               <span class="badge badge-muted">${attrs.length} attr · ${node.children.length} child node(s)</span>
             </div>
-            ${attrs.length ? '<div class="grid-3" style="gap:8px;">' + attrs.map(a => '<div class="field"><label>' + esc(a.name) + '</label><input type="text" data-ext-idx="' + ni + '" data-attr="' + esc(a.name) + '" value="' + esc(a.value) + '" onchange="setCampExtAttr(Number(this.dataset.extIdx),this.dataset.attr,this.value)" /></div>').join('') + '</div>' : '<div style="font-size:11.5px;color:var(--text-2);">Nested DLC data block — inspect or edit full hierarchy in Raw XML Editor.</div>'}
+            ${attrs.length ? '<div class="grid-3" style="gap:8px;">' + attrs.map(a => '<div class="field"><label>' + esc(a.name) + '</label><input type="text" data-ext-idx="' + ni + '" data-attr="' + esc(a.name) + '" value="' + esc(a.value) + '" onchange="setCampExtAttr(Number(this.dataset.extIdx),this.dataset.attr,this.value)" /></div>').join('') + '</div>' : '<div style="font-size:11.5px;color:var(--text-2);">Nested DLC block. Edit full structure in the Raw XML Editor.</div>'}
           </div>`;
         }).join('')}
       </div>` : '<div style="font-size:12px;color:var(--text-2);">No Home &amp; Harbor colony/plugin extension XML blocks found in this save yet. When you load a save from a Home &amp; Harbor campaign, its outpost-ownership &amp; DLC extension blocks will automatically appear here and in the Europa Map inspector.</div>'}
@@ -2964,7 +2982,7 @@ function renderUpgradesTab(el) {
 
   el.innerHTML = `<div class="container">
     <div class="page-head">
-      <div><h2>${ico('wrench', 18)} SHIPYARD // UPGRADES</h2><div class="subtitle">Authentic 12-category Shipyard synced with Barotrauma's UpgradeManager, Crush Depth &amp; Tier Override metadata.</div></div>
+      <div><h2>${ico('wrench', 18)} Shipyard Upgrades</h2><div class="subtitle">12-category Shipyard synced with UpgradeManager, Crush Depth, and Tier Override metadata.</div></div>
       <div class="page-actions">
         <span class="badge ${settings.enforceTierCaps ? 'badge-cyan' : 'badge-amber'}">${settings.enforceTierCaps ? 'Vanilla Caps Active' : 'Caps Unlocked'}</span>
         <button class="btn-amber btn-sm" onclick="maxAllUpgradesForTier()">${ico('bolt', 12)} Max All (Eff. Tier ${hasIronStormTalent ? 3 : selectedUpgradeTier})</button>
@@ -3035,7 +3053,7 @@ function renderUpgradesTab(el) {
           const pct = cap.disallowed ? 0 : Math.min(100, (cur / denom) * 100);
           const maxed = !cap.disallowed && cur >= cap.max && settings.enforceTierCaps;
           const bonus = u.classBonus?.[selectedUpgradeClass] ? ' · ' + selectedUpgradeClass + ' +' + u.classBonus[selectedUpgradeClass] : '';
-          const tierTxt = cap.disallowed ? 'LOCKED ON ATTACK CLASS — unlock caps in Settings to override' : 'T1:' + u.tiers[0] + ' · T2:' + u.tiers[1] + ' · T3:' + u.tiers[2] + bonus;
+          const tierTxt = cap.disallowed ? 'LOCKED ON ATTACK CLASS (unlock caps in Settings to override)' : 'T1:' + u.tiers[0] + ' · T2:' + u.tiers[1] + ' · T3:' + u.tiers[2] + bonus;
           return `<div class="sy-mod-card ${cur > 0 ? 'has-lv' : ''} ${cap.disallowed ? 'locked' : ''}">
             <div class="sy-icon">${getShipyardIconSvg(u.icon)}</div>
             <div style="min-width:0;">
@@ -3521,7 +3539,7 @@ function renderMapInspector() {
       <div class="field"><label>Times Visited</label><input type="number" min="0" value="${esc(loc.getAttribute('TimesVisited') || 0)}" onchange="pushUndoSnapshot('campaign'); setLocAttr('${esc(id)}','TimesVisited',this.value);" /></div>
     </div>
     ${(killedCount > 0 || hasTaken) ? '<button class="btn-emerald btn-sm" style="width:100%;justify-content:center;margin-bottom:8px;" onclick="resetOutpostState(\'' + esc(id) + '\')">' + ico('refresh', 12) + ' Respawn Dead NPCs (' + killedCount + ') &amp; Reset Stolen Items</button>' : ''}
-    ${(locType !== 'None' && isVisited) ? '<button class="btn-sm" style="width:100%;justify-content:center;margin-bottom:10px;" ' + (isCur ? 'disabled title="Move sub to another station first — or use Transplant Map to swap onto a fresh map"' : 'title="Clears visited flag, TimesVisited, cached stores &amp; missions so Barotrauma regenerates this outpost on next visit"') + ' onclick="resetOutpostToUnvisited(\'' + esc(id) + '\')">' + ico('refresh', 12) + ' ' + (isCur ? 'Reset to Unvisited (Sub Docked Here)' : 'Reset Station to Unvisited') + '</button>' : ''}
+    ${(locType !== 'None' && isVisited) ? '<button class="btn-sm" style="width:100%;justify-content:center;margin-bottom:10px;" ' + (isCur ? 'disabled title="Move sub to another station first, or use Transplant Map to swap onto a fresh map"' : 'title="Clears visited flag, TimesVisited, cached stores, and missions so Barotrauma regenerates this outpost on next visit"') + ' onclick="resetOutpostToUnvisited(\'' + esc(id) + '\')">' + ico('refresh', 12) + ' ' + (isCur ? 'Reset to Unvisited (Sub Docked Here)' : 'Reset Station to Unvisited') + '</button>' : ''}
     ${locDlcNodes.length ? `<div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:10px;">
       <div class="row" style="justify-content:space-between;margin-bottom:6px;"><span style="font-family:var(--font-mono);font-size:10px;color:var(--amber);">OUTPOST DLC / PLUGIN DATA</span> ${DLC_BADGE_HTML}</div>
       ${locDlcNodes.map((n, ni) => '<div style="padding:6px 8px;background:var(--bg-input);border:1px solid var(--border);border-radius:5px;margin-bottom:5px;font-family:var(--font-mono);font-size:11px;"><div style="color:var(--cyan);margin-bottom:4px;">&lt;' + esc(n.tagName) + '&gt;</div>' + Array.from(n.attributes).map(a => '<div class="row" style="justify-content:space-between;gap:6px;margin-bottom:3px;"><span style="color:var(--text-2);font-size:10px;">' + esc(a.name) + '</span><input type="text" style="width:120px;padding:2px 5px;font-size:10.5px;" data-loc="' + esc(id) + '" data-ni="' + ni + '" data-attr="' + esc(a.name) + '" value="' + esc(a.value) + '" onchange="setLocExtAttr(this.dataset.loc,Number(this.dataset.ni),this.dataset.attr,this.value)" /></div>').join('') + '</div>').join('')}
@@ -3924,7 +3942,7 @@ function renderCargoTab(el) {
       <div class="grid-4" style="align-items:end;gap:10px;">
         <div class="field" style="grid-column:span 2;"><label>Item Identifier</label>${renderFlexInput({ id: 'newCargoId', value: 'coilgunammoboxpiercing', groupedOptions: ITEM_GROUPS, datalistId: 'dl-items', placeholder: 'e.g. fuelrod, pucs...' })}</div>
         <div class="field"><label>Quantity</label><input type="number" id="newCargoQty" min="1" max="999" value="4" /></div>
-        <div class="field"><label>Quality (0–3)</label><select id="newCargoQual"><option value="0">0 — Normal</option><option value="1">1 — Good</option><option value="2" selected>2 — Excellent</option><option value="3">3 — Masterwork</option></select></div>
+        <div class="field"><label>Quality (0-3)</label><select id="newCargoQual"><option value="0">0 - Normal</option><option value="1">1 - Good</option><option value="2" selected>2 - Excellent</option><option value="3">3 - Masterwork</option></select></div>
         <div class="field"><label>Condition %</label><input type="number" id="newCargoCond" min="1" max="100" value="100" /></div>
         <div class="field" style="grid-column:span 2;"><label>Origin Store</label>${renderFlexInput({ id: 'newCargoStore', value: 'merchantoutpost', options: STORE_IDS, datalistId: 'dl-stores' })}</div>
         <div class="field"><button class="btn-primary" style="width:100%;justify-content:center;" onclick="addCargoItem()">${ico('plus', 13)} Queue Cargo</button></div>
@@ -4090,13 +4108,13 @@ function renderHealthCardHtml(kind, idx, ctx) {
         const cls = info.kind === 'buff' ? 'buff' : (info.kind === 'severe' ? 'severe' : (info.kind === 'unknown' ? 'unknown' : ''));
         const tag = info.kind === 'buff' ? 'BUFF' : (info.kind === 'severe' ? 'INJURY' : (info.kind === 'unknown' ? 'CUSTOM' : 'DEBUFF'));
         const limbLbl = a.limb >= 0 ? '[' + (LIMB_NAMES[a.limb] || ('Limb ' + a.limb)) + '] ' : '';
-        return `<div class="aff-chip ${cls}" title="${esc(info.name + ' — ' + info.desc)}">
+        return `<div class="aff-chip ${cls}" title="${esc(info.name + ': ' + info.desc)}">
           <span class="aff-kind-tag">${tag}</span>
           <span>${esc(limbLbl + a.id)}</span>
           <input type="number" step="0.5" min="0" value="${Number(a.strength.toFixed(2))}" onchange="setEntityAfflictionStrength('${kind}',${idx},${ai},this.value)" />
           <a href="#" onclick="removeEntityAffliction('${kind}',${idx},${ai});return false;" style="color:inherit;text-decoration:none;font-weight:800;margin-left:2px;">✕</a>
         </div>`;
-      }).join('') : '<span style="color:var(--emerald);font-size:12px;font-family:var(--font-mono);">' + ico('check', 13) + ' No active afflictions — character is at full health.</span>'}
+      }).join('') : '<span style="color:var(--emerald);font-size:12px;font-family:var(--font-mono);">' + ico('check', 13) + ' No active afflictions. Character is at full health.</span>'}
     </div>
 
     <div class="row" style="padding-top:10px;border-top:1px solid var(--border);">
@@ -4257,7 +4275,7 @@ function renderInventoryCardHtml(kind, idx, ctx) {
               <td><input type="number" min="0" max="100" style="width:82px;" value="${esc(cond)}" onchange="setEntityInvAttr('${kind}',${idx},${ii},'condition',this.value)" /></td>
               <td><select onchange="setEntityInvQuality('${kind}',${idx},${ii},this.value)">${[0,1,2,3].map(q => '<option value="' + q + '"' + (qual === q ? ' selected' : '') + '>Q' + q + '</option>').join('')}</select></td>
               <td><input type="number" min="0" max="99" style="width:62px;" value="${esc(it.getAttribute('i') ?? '99')}" onchange="setEntityInvAttr('${kind}',${idx},${ii},'i',this.value)" /></td>
-              <td>${nested.length ? '<span class="badge badge-cyan" style="cursor:pointer;" onclick="toggleInvExpand(\'' + rowKey + '\')">' + nested.length + ' inside</span>' : '<span style="color:var(--text-2);font-size:11px;">—</span>'}</td>
+              <td>${nested.length ? '<span class="badge badge-cyan" style="cursor:pointer;" onclick="toggleInvExpand(\'' + rowKey + '\')">' + nested.length + ' inside</span>' : '<span style="color:var(--text-2);font-size:11px;">-</span>'}</td>
               <td><button class="btn-danger btn-xs" onclick="removeEntityInvItem('${kind}',${idx},${ii})">${ico('x', 11)}</button></td>
             </tr>`;
             if (expanded) {
@@ -4435,7 +4453,7 @@ function renderSkillsCardHtml(kind, idx, ctx) {
   const accent = getAccentColor();
   return `<div class="card">
     <div class="card-head">
-      <div class="card-title">${ico('bars', 14)} Crew Skills (0–${maxSk})</div>
+      <div class="card-title">${ico('bars', 14)} Crew Skills (0-${maxSk})</div>
       <button class="btn-primary btn-sm" onclick="maxEntitySkills('${kind}',${idx})">${ico('star', 12)} Max All (100)</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -4535,7 +4553,7 @@ function renderPlayersTab(el) {
       <div class="card" style="text-align:center;padding:34px 20px;">
         <div style="color:var(--cyan);margin-bottom:10px;">${ico('users', 36)}</div>
         <h3 style="margin:0 0 8px;font-family:var(--font-mono);">NO MULTIPLAYER CHARACTERDATA.XML LOADED</h3>
-        <p style="color:var(--text-1);max-width:560px;margin:0 auto 18px;">In Multiplayer campaigns, Barotrauma stores human players in a separate <code>YourCampaign_CharacterData.xml</code> file alongside your <code>.save</code> archive. Load it here — or paste a player's XML block from another campaign.</p>
+        <p style="color:var(--text-1);max-width:560px;margin:0 auto 18px;">In Multiplayer, Barotrauma saves human players in a separate <code>*_CharacterData.xml</code> file next to your <code>.save</code> archive. Load it here, or paste a player's XML block from another campaign.</p>
         <div class="row" style="justify-content:center;gap:10px;">
           <button class="btn-emerald" onclick="document.getElementById('fileInputChar').click()">${ico('folder', 14)} Browse *_CharacterData.xml</button>
           <button class="btn-primary" onclick="openImportPlayerModal()">${ico('upload', 14)} Paste / Import Player XML</button>
@@ -4603,7 +4621,7 @@ function renderPlayersTab(el) {
           <div class="field"><label>Personal Wallet (mk)</label><input type="number" min="0" max="${MAX_MONEY}" value="${bal}" onchange="setPlayerWallet(${selectedPlayerIdx},'balance',this.value)" /></div>
           <div class="field"><label>Reward Split %</label><input type="number" min="0" max="100" value="${split}" onchange="setPlayerWallet(${selectedPlayerIdx},'rewarddistribution',this.value)" /></div>
           <div class="field"><label>Experience Points <span class="hint">Lv ${lvInfo.level}</span></label><div class="row"><input type="number" min="0" value="${xp}" onchange="setEntityCharAttr('player',${selectedPlayerIdx},'experiencepoints',this.value)" /><button class="btn-primary btn-sm" style="flex-shrink:0;" onclick="addEntityLevel('player',${selectedPlayerIdx},1)">+1 Lv</button></div></div>
-          <div class="field"><label>Bonus Talent Points <span class="hint">0–100</span></label><input type="number" min="0" max="${MAX_ADDITIONAL_TALENT_POINTS}" value="${esc(ch?.getAttribute('additionaltalentpoints') || 0)}" onchange="setEntityCharAttr('player',${selectedPlayerIdx},'additionaltalentpoints',Math.max(0,Math.min(${MAX_ADDITIONAL_TALENT_POINTS},parseInt(this.value,10)||0)))" /></div>
+          <div class="field"><label>Bonus Talent Points <span class="hint">0-100</span></label><input type="number" min="0" max="${MAX_ADDITIONAL_TALENT_POINTS}" value="${esc(ch?.getAttribute('additionaltalentpoints') || 0)}" onchange="setEntityCharAttr('player',${selectedPlayerIdx},'additionaltalentpoints',Math.max(0,Math.min(${MAX_ADDITIONAL_TALENT_POINTS},parseInt(this.value,10)||0)))" /></div>
           <div class="field"><label>Account / Steam ID</label><input type="text" value="${esc(accId)}" onchange="pushUndoSnapshot('char'); charDoc.querySelectorAll('CharacterCampaignData')[${selectedPlayerIdx}].setAttribute('accountid',this.value);" /></div>
           <div class="field"><label>Permadeath Status</label><div class="toggle-row" style="padding:5px 9px;"><span style="font-size:12px;color:${dead ? 'var(--red)' : 'var(--emerald)'};">${dead ? 'Permanently Dead' : 'Alive'}</span><label class="switch"><input type="checkbox" ${dead ? 'checked' : ''} onchange="setEntityCharAttr('player',${selectedPlayerIdx},'permanentlydead',this.checked?'true':'false'); updateUIStatus();" /><span class="track"></span></label></div></div>
         </div>
@@ -4696,7 +4714,7 @@ function confirmImportPlayerXml() {
   const raw = (document.getElementById('importPlayerXmlText')?.value || '').trim();
   if (!raw) { showToast('Paste a <CharacterCampaignData> XML block first', 'warn'); return; }
   const parsed = new DOMParser().parseFromString(raw, 'application/xml');
-  if (parsed.querySelector('parsererror')) { showToast('Invalid XML syntax — check opening and closing tags', 'error'); return; }
+  if (parsed.querySelector('parsererror')) { showToast('Invalid XML syntax. Check your opening and closing tags.', 'error'); return; }
   const node = parsed.documentElement?.tagName === 'CharacterCampaignData' ? parsed.documentElement : parsed.querySelector('CharacterCampaignData');
   if (!node) { showToast('Expected a <CharacterCampaignData> element', 'error'); return; }
   if (!charDoc) {
@@ -4776,7 +4794,7 @@ function renderCrewTab(el) {
           <div class="field"><label>Name</label><input type="text" value="${esc(ctx.name)}" onchange="setEntityCharAttr('bot',${selectedBotIdx},'name',this.value)" /></div>
           <div class="field"><label>Job Class</label>${renderFlexInput({ value: jobId, options: JOBS_LIST.map(j => ({ value: j.id, label: j.name })), datalistId: 'dl-jobs', onchange: 'setEntityJob(\'bot\',' + selectedBotIdx + ',this.value)' })}</div>
           <div class="field"><label>Personality</label>${renderFlexInput({ value: pers, options: PERSONALITIES, datalistId: 'dl-personalities', onchange: 'setEntityCharAttr(\'bot\',' + selectedBotIdx + ',\'personality\',this.value)' })}</div>
-          <div class="field"><label>Bonus Talent Points <span class="hint">0–100</span></label><input type="number" min="0" max="${MAX_ADDITIONAL_TALENT_POINTS}" value="${esc(ch.getAttribute('additionaltalentpoints') || 0)}" onchange="setEntityCharAttr('bot',${selectedBotIdx},'additionaltalentpoints',Math.max(0,Math.min(${MAX_ADDITIONAL_TALENT_POINTS},parseInt(this.value,10)||0)))" /></div>
+          <div class="field"><label>Bonus Talent Points <span class="hint">0-100</span></label><input type="number" min="0" max="${MAX_ADDITIONAL_TALENT_POINTS}" value="${esc(ch.getAttribute('additionaltalentpoints') || 0)}" onchange="setEntityCharAttr('bot',${selectedBotIdx},'additionaltalentpoints',Math.max(0,Math.min(${MAX_ADDITIONAL_TALENT_POINTS},parseInt(this.value,10)||0)))" /></div>
           <div class="field" style="grid-column:span 2;"><label>Experience Points <span class="hint">Lv ${lvInfo.level}</span></label><div class="row"><input type="number" min="0" value="${xp}" onchange="setEntityCharAttr('bot',${selectedBotIdx},'experiencepoints',this.value)" /><button class="btn-primary btn-sm" style="flex-shrink:0;" onclick="addEntityLevel('bot',${selectedBotIdx},1)">+1 Lv</button></div></div>
           <div class="toggle-row"><span style="font-size:12px;">Reserve Bench</span><label class="switch"><input type="checkbox" ${reserve ? 'checked' : ''} onchange="setEntityCharAttr('bot',${selectedBotIdx},'isreserve',this.checked?'true':'false')" /><span class="track"></span></label></div>
           <div class="toggle-row"><span style="font-size:12px;color:${dead ? 'var(--red)' : 'var(--emerald)'};">${dead ? 'Permanently Dead' : 'Alive'}</span><label class="switch"><input type="checkbox" ${dead ? 'checked' : ''} onchange="setEntityCharAttr('bot',${selectedBotIdx},'permanentlydead',this.checked?'true':'false'); updateUIStatus();" /><span class="track"></span></label></div>
@@ -4976,7 +4994,7 @@ async function saveSubXmlBackToArchive() {
   const f = archiveFiles[selectedArchiveIdx]; if (!f) return;
   const txt = document.getElementById('subXmlTextarea')?.value ?? subEditorXmlText;
   const parsed = new DOMParser().parseFromString(txt, 'application/xml');
-  if (parsed.querySelector('parsererror')) { showToast('Invalid XML syntax in .sub — not saved', 'error'); return; }
+  if (parsed.querySelector('parsererror')) { showToast('Invalid XML syntax in .sub (not saved)', 'error'); return; }
   try {
     const gz = await gzipBytes(new TextEncoder().encode(txt));
     f.data = gz;
@@ -5016,7 +5034,7 @@ function applyRawXml() {
   const txt = document.getElementById('rawXmlArea')?.value || '';
   const parsed = new DOMParser().parseFromString(txt, 'application/xml');
   const err = parsed.querySelector('parsererror');
-  if (err) { showToast('XML Parse Error — changes NOT applied: ' + (err.textContent || '').slice(0, 120), 'error'); return; }
+  if (err) { showToast('XML Parse Error (changes not applied): ' + (err.textContent || '').slice(0, 120), 'error'); return; }
   const root = parsed.documentElement?.tagName;
   if (rawXmlSource === 'char') {
     if (root !== 'CharacterData') { showToast('Expected root <CharacterData>, got <' + root + '>', 'error'); return; }
@@ -5048,9 +5066,10 @@ function closeQuickSearch() { document.getElementById('searchModal')?.classList.
 
 function buildQuickSearchCatalog() {
   const items = [
-    { cat: 'Action', title: 'Start Interactive Tutorial Guide', sub: '10-step walkthrough', act: () => startTutorial(0) },
-    { cat: 'Action', title: 'Download Offline Bundle (.zip)', sub: 'HTML + README.md + LICENSE for offline use', act: () => downloadOfflineBundle() },
-    { cat: 'Action', title: 'Open Editor Settings', sub: 'Caps, Input Mode, CRT, Offline Copy & Export', act: () => openSettings() }
+    { cat: 'Action', title: 'Start Tutorial', sub: '10-step walkthrough', act: () => startTutorial(0) },
+    { cat: 'Action', title: 'Download Offline Bundle (.zip)', sub: 'HTML, README, and LICENSE for local use', act: () => downloadOfflineBundle() },
+    { cat: 'Action', title: 'Open Settings', sub: 'Caps, input mode, CRT, offline download, export format', act: () => openSettings() },
+    { cat: 'Action', title: 'Credits', sub: 'Game creators, version 1.9.2, and license', act: () => openCreditsModal() }
   ];
   THEMES.forEach(t => {
     items.push({ cat: 'Theme', title: 'Theme: ' + t.name, sub: 'Switch submarine terminal palette', act: () => { applyTheme(t.id); showToast('Theme: ' + t.name); } });
@@ -5119,6 +5138,7 @@ document.addEventListener('keydown', e => {
     if (document.getElementById('settingsModal')?.classList.contains('open')) { closeSettings(); return; }
     if (document.getElementById('importPlayerModal')?.classList.contains('open')) { closeImportPlayerModal(); return; }
     if (document.getElementById('transplantModal')?.classList.contains('open')) { closeTransplantModal(); return; }
+    if (document.getElementById('creditsModal')?.classList.contains('open')) { closeCreditsModal(); return; }
     if (document.getElementById('themePanel')?.classList.contains('open')) { toggleThemePanel(false); return; }
     if (tourActive) { closeTutorial(); return; }
   }
@@ -5133,7 +5153,7 @@ document.addEventListener('keydown', e => {
    ============================================================================ */
 async function loadDemoAll() {
   const demoCampXml = `<?xml version="1.0" encoding="utf-8"?>
-<Gamesession savetime="1765000000" version="1.15.38.1" submarine="Herja" ismultiplayer="true" mapseed="EUROPA-V8-DEMO" campaignid="849201" respawnmode="BetweenRounds" currentlocation="Jovian Gate" locationtype="City" currentlocationnameformatindex="-1">
+<Gamesession savetime="1765000000" version="1.15.38.1" submarine="Herja" ismultiplayer="true" mapseed="BARO-DEMO-192" campaignid="849201" respawnmode="BetweenRounds" currentlocation="Jovian Gate" locationtype="City" currentlocationnameformatindex="-1">
   <ownedsubmarines>
     <sub name="Dugong" />
     <sub name="Mule" />
@@ -5346,63 +5366,63 @@ let tourActive = false, tourStep = 0;
 
 const TOUR_STEPS = [
   {
-    title: 'Welcome to Europa Terminal v9',
-    desc: 'Built by BigRedCartel, Europa Terminal is a 100% offline, client-side Barotrauma save editor. Your files never leave your computer — everything runs inside your browser.',
-    tip: 'Want to practice risk-free? Click "Load Demo Save" below to explore with a real v1.15.38.1 campaign + 3 players before touching your own save.',
+    title: 'Welcome to Barotrauma Save Editor',
+    desc: 'Everything runs directly in your browser, so your save files never leave your computer.',
+    tip: 'Click "Load Demo Save" below if you want to try things out on a sample v1.15 campaign first.',
     target: null, tab: null, showDemoBtn: true
   },
   {
-    title: 'Loading .save & CharacterData.xml',
-    desc: 'Click Open (or drag-and-drop anywhere) to load your campaign .save archive, unpacked gamesession.xml, standalone .sub files, or Multiplayer *_CharacterData.xml — you can drop both files at once.',
-    tip: 'Always keep a backup copy of your save folder before replacing files in Barotrauma.',
+    title: 'Loading Saves & Player Files',
+    desc: 'Click Open or drag files onto the window to load a .save archive, gamesession.xml, .sub file, or Multiplayer *_CharacterData.xml. You can drop your save and player file together.',
+    tip: 'Always keep a backup of your save folder before replacing files.',
     target: '#btnOpenFiles', tab: null
   },
   {
-    title: 'Mission Control & Diagnostics',
-    desc: 'The Dashboard summarizes your active vessel, Ship Bank (<Wallet>), current outpost, faction standings, and runs automatic safety checks (like stuck cargo flags, permadeath, or Home & Harbor DLC detection).',
-    tip: 'One-click fix buttons appear directly inside Diagnostics whenever an issue is detected.',
+    title: 'Dashboard & Diagnostics',
+    desc: 'See your active sub, Ship Bank (<Wallet>), current outpost, and faction standings at a glance, along with automatic checks for common save issues.',
+    tip: 'When diagnostics catch a problem, use the fix button next to it.',
     target: '.nav-btn[data-tab="dashboard"]', tab: 'dashboard'
   },
   {
     title: 'Campaign Rules & Home & Harbor DLC',
-    desc: 'Tune Ship Bank, official Easy/Normal/Hard/Abyssal difficulty presets, Jovian Radiation, Owned Subs, and convert Singleplayer <-> Multiplayer. Any Home & Harbor DLC features are clearly marked with an [H&H DLC] badge.',
-    tip: 'Do not assign [H&H DLC] submarines or The Descendants faction on base-game-only saves without the expansion installed.',
+    desc: 'Edit Ship Bank, difficulty presets, Jovian Radiation, Owned Subs, and convert Singleplayer <-> Multiplayer. Content that requires Home & Harbor is marked with an [H&H DLC] badge.',
+    tip: 'Avoid assigning [H&H DLC] subs or The Descendants faction on base-game-only saves.',
     target: '.nav-btn[data-tab="campaign"]', tab: 'campaign'
   },
   {
-    title: 'Shipyard Upgrades & Crush Depth Meter',
-    desc: 'Install upgrades across all 12 official categories with real-time Crush Depth estimation. Toggling Mechanic Retrofit or Iron Storm automatically writes Barotrauma\'s tier override metadata so upgrades stick on load.',
-    tip: 'Want to go past vanilla Tier caps? Disable "Enforce Vanilla Upgrade Tier Caps" inside Settings.',
+    title: 'Shipyard Upgrades & Crush Depth',
+    desc: 'Adjust upgrades across all 12 Shipyard categories with a live Crush Depth estimate. Toggling Retrofit or Iron Storm writes the metadata overrides Barotrauma expects.',
+    tip: 'To go past vanilla tier caps, disable "Enforce Vanilla Upgrade Caps" in Settings.',
     target: '#mainView .shipyard-grid', tab: 'upgrades'
   },
   {
-    title: 'Interactive Europa Map',
-    desc: 'Pan and zoom across all 6 biomes. Click any outpost to rename it (properly sets rawName), change faction or colony BasePopulation, teleport your submarine, reveal the full map, or unlock biome gates.',
-    tip: 'Use the biome jump buttons along the top bar to hop straight to Hydrothermal Wastes or Eye of Europa.',
+    title: 'Europa Map',
+    desc: 'Pan and zoom across all 6 biomes. Click an outpost to rename it (sets rawName), change faction or BasePopulation, move your sub, reset it to unvisited, reveal the map, or unlock gates.',
+    tip: 'Use the biome buttons on the top bar to jump straight to deeper zones.',
     target: '#mapBox', tab: 'map'
   },
   {
-    title: 'Cargo Manifest & Safe Delivery',
-    desc: 'Queue custom items or 1-click supply packs straight into your cargo hold. Every item defaults to deliverimmediately="false" so Barotrauma reliably spawns it on your next undock.',
-    tip: 'In Barotrauma, deliverimmediately="true" tells the game the cargo was already delivered and skips spawning.',
+    title: 'Cargo Manifest',
+    desc: 'Add individual items or preset supply packs to your cargo hold. Items default to deliverimmediately="false" so Barotrauma spawns them on next undock.',
+    tip: 'Items set to deliverimmediately="true" are skipped by the game.',
     target: '#mainView .container > .card', tab: 'cargo'
   },
   {
-    title: 'Crew, Limbs & Verified Buffs',
-    desc: 'Edit Multiplayer players or AI/SP crew: XP levels, skills, talents, limb injuries, and nested containers. Smart Heal clears limb wounds & negative debuffs while KEEPING positive buffs like High Morale, Husk Symbiosis, and genes.',
-    tip: 'In Multiplayer, you can also Copy & Import Player XML blocks to migrate friends between campaigns!',
+    title: 'Crew, Limbs & Afflictions',
+    desc: 'Edit Multiplayer players or SP/AI crew: XP levels, skills, talents, limb wounds, and nested containers. Smart Heal clears wounds and debuffs while keeping positive buffs like High Morale, Husk Symbiosis, and genes.',
+    tip: 'In Multiplayer, use Copy XML / Import Player XML to move a player to another campaign.',
     target: '#mainView .container', tab: 'players'
   },
   {
-    title: 'Barotrauma Themes & Quick Jump',
-    desc: 'Switch between 6 submarine terminal palettes (Europa Sonar, Coalition Steel, Separatist Rust, Calyx Husk, Honkmother, Hydrothermal CRT) and toggle CRT scanlines from the bottom-right dock — or hit Ctrl+K to jump anywhere.',
-    tip: 'Toggle INPUT: DROPDOWNS <-> MANUAL TEXT in the top bar anytime you need to type custom modded IDs.',
+    title: 'Themes & Quick Jump',
+    desc: 'Pick from 6 color themes and toggle CRT scanlines in the bottom-right dock, or press Ctrl+K to jump straight to any tab, upgrade, outpost, or crew member.',
+    tip: 'Switch INPUT: DROPDOWNS to MANUAL TEXT in the top bar whenever you want to type modded IDs.',
     target: '#themeDock', tab: null
   },
   {
-    title: 'Undo/Redo & Safe Exporting',
-    desc: 'Every edit supports 35-step Undo (Ctrl+Z) and Redo (Ctrl+Y). When ready, click Export .save (Ctrl+S) — and Export Players if editing Multiplayer — then copy them back to your Barotrauma save folder.',
-    tip: 'You can reopen this tutorial anytime from the top-right book button or sidebar.',
+    title: 'Undo, Redo & Exporting',
+    desc: 'Use Ctrl+Z / Ctrl+Y for 35-step Undo/Redo. When done, click Export .save (Ctrl+S), plus Export Players if you edited CharacterData.xml, and copy them back into your Barotrauma save folder.',
+    tip: 'You can reopen this tutorial anytime from the bottom-left sidebar.',
     target: '#btnExportSave', tab: null
   }
 ];
@@ -5430,7 +5450,7 @@ function closeTutorial(markDone = false) {
   }
 }
 function nextTutorialStep() {
-  if (tourStep >= TOUR_STEPS.length - 1) { closeTutorial(true); showToast('Tutorial complete — happy diving, Captain!'); return; }
+  if (tourStep >= TOUR_STEPS.length - 1) { closeTutorial(true); showToast('Tutorial finished.'); return; }
   tourStep++;
   renderTutorialStep();
 }
@@ -5567,43 +5587,40 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 `;
 
-const OFFLINE_README_TEXT = `# EUROPA TERMINAL — Barotrauma Save Editor
+const OFFLINE_README_TEXT = `# Barotrauma Save Editor (v1.9.2)
 
-> **Created by BigRedCartel**
-> A 100% client-side, single-file save editor for **Barotrauma** (1.x - 1.15+, including the free Companion Update and **Home & Harbor DLC** support).
+A browser-based, single-file save editor for Barotrauma (1.x to 1.15+, Companion Update, and Home & Harbor DLC). All save editing happens locally in your browser. Nothing is uploaded.
 
-Your save files **never leave your computer**. Everything runs directly in your browser with zero external servers, tracking, or dependencies.
-
-## Back Up Your Saves First!
-Always make a backup copy of your \`.save\` and \`*_CharacterData.xml\` files before editing or overwriting them.
+## Back Up Your Saves First
+Always keep a backup copy of your \`.save\` and \`*_CharacterData.xml\` files before editing or replacing them.
 
 ## Running Offline
-**Only this downloaded local copy can be opened and used completely offline without an internet connection.**
+Only this downloaded local copy can be opened and used without an internet connection.
 1. Extract this folder anywhere on your computer.
-2. Double-click \`europa-terminal.html\` to open it in any modern browser (Chrome, Edge, Firefox, Brave, Safari 16.4+).
-3. Drag and drop your \`.save\` archive (and optional Multiplayer \`*_CharacterData.xml\`) onto the window.
+2. Open \`barotrauma-save-editor.html\` in any modern browser (Chrome, Edge, Firefox, Brave, or Safari 16.4+).
+3. Drop your \`.save\` file (and optional Multiplayer \`*_CharacterData.xml\`) onto the window.
 
-## Where to Find Your Barotrauma Saves
-- **Windows (Singleplayer):** \`%LocalAppData%\\Daedalic Entertainment GmbH\\Barotrauma\`
-- **Windows (Multiplayer):** \`%LocalAppData%\\Daedalic Entertainment GmbH\\Barotrauma\\Multiplayer\`
-- **Linux:** \`~/.local/share/Daedalic Entertainment GmbH/Barotrauma\` (and \`/Multiplayer\`)
-- **macOS:** \`~/Library/Application Support/Daedalic Entertainment GmbH/Barotrauma\` (and \`/Multiplayer\`)
+## Save File Locations
+- Windows (Singleplayer): \`%LocalAppData%\\Daedalic Entertainment GmbH\\Barotrauma\`
+- Windows (Multiplayer): \`%LocalAppData%\\Daedalic Entertainment GmbH\\Barotrauma\\Multiplayer\`
+- Linux: \`~/.local/share/Daedalic Entertainment GmbH/Barotrauma\` (and \`/Multiplayer\`)
+- macOS: \`~/Library/Application Support/Daedalic Entertainment GmbH/Barotrauma\` (and \`/Multiplayer\`)
 
-## Key Features
-- Native \`.save\` GZip archive unpack/repack & \`.sub\` XML inspector
-- Ship Bank (\`<Wallet>\`), official Easy/Normal/Hard/Abyssal presets, Jovian Radiation, SP <-> MP conversion, and Campaign Transplant (move boat + \`.sub\` files + upgrades + crew onto a fresh map save)
-- Authentic 12-category Shipyard with live Crush Depth meter & Mechanic Retrofit/Iron Storm metadata sync
-- Interactive Europa Map across all 6 biomes (teleport, rename via \`rawName\`, reveal map, unlock gates, activate beacons, reset station to unvisited)
-- Outpost Stores (\`<store>\` + \`<lifetimestock>\` protection) & Cargo Manifest (\`deliverimmediately="false"\` safety)
-- Multiplayer \`CharacterData.xml\` & Crew/AI Bots: XP math, skills, talents, limb injuries, 115+ verified afflictions (Smart Heal keeps \`highmorale\`, \`husksymbiosis\`, genes & custom buffs), nested container inventory, Copy/Import Player XML
-- Home & Harbor DLC support with explicit \`[H&H DLC]\` badges & disclaimers
-- 6 Barotrauma submarine terminal themes + toggleable CRT scanlines + optional 10-step Interactive Tutorial
+## What It Edits
+- \`.save\` archives and embedded \`.sub\` files (unpack, inspect, and repack in-browser)
+- Campaign settings: Ship Bank (\`<Wallet>\`), difficulty presets, Jovian Radiation, owned subs, unlocked recipes, pets, SP <-> MP conversion, and Campaign Transplant (copy boat, \`.sub\` lockers, upgrades, and crew onto a fresh map save)
+- Shipyard upgrades across all 12 categories with Crush Depth estimate and Retrofit / Iron Storm metadata sync
+- Europa Map: pan/zoom, move sub, rename outposts (\`rawName\`), reveal map, unlock gates, activate beacons, toggle missions, and reset visited stations to unvisited
+- Outpost stores (\`<store>\` and \`<lifetimestock>\`) and Cargo Manifest (\`deliverimmediately="false"\`)
+- Multiplayer \`CharacterData.xml\` and SP/AI crew: wallets, XP levels, skills, talents, limb wounds, verified afflictions (Smart Heal keeps \`highmorale\`, \`husksymbiosis\`, genes, and custom buffs), nested containers, and Copy/Import Player XML
+- Home & Harbor DLC content marked with \`[H&H DLC]\` tags
+- 6 color themes, optional CRT scanlines, and an optional tutorial
 
-## Credits, Forks & License
-- **Author:** BigRedCartel
-- **License:** MIT License (see \`LICENSE\`)
-- **Forks & Modifications:** Modified or improved versions are welcome with attribution per the MIT License. Please do not re-host unmodified copies/mirrors of the official site.
-- **Disclaimer:** Unofficial community tool; not affiliated with FakeFish, Undertow Games, or Daedalic Entertainment.
+## Credits & License
+- Huge thanks to FakeFish, Undertow Games, and Daedalic Entertainment for making Barotrauma.
+- Put together by BigRedCartel, made with the assistance of AI.
+- MIT License (see \`LICENSE\`). Modified or improved forks are welcome with attribution. Please do not re-host unmodified copies of the official site.
+- Unofficial fan tool, not affiliated with FakeFish, Undertow Games, or Daedalic Entertainment.
 `;
 
 const CRC32_TABLE = (() => {
@@ -5702,7 +5719,7 @@ async function getCleanSelfHtml() {
       const res = await fetch(window.location.href.split('#')[0], { cache: 'no-store' });
       if (res.ok) {
         const txt = await res.text();
-        if (txt.includes('EUROPA TERMINAL') && txt.includes('</html>')) return txt;
+        if (txt.includes('BAROTRAUMA SAVE EDITOR') && txt.includes('</html>')) return txt;
       }
     } catch {}
   }
@@ -5748,12 +5765,12 @@ async function downloadOfflineBundle() {
       fetchRepoTextOrFallback('./LICENSE', OFFLINE_LICENSE_TEXT)
     ]);
     const zipBytes = buildZipArchive([
-      { name: 'europa-terminal/europa-terminal.html', data: htmlTxt },
-      { name: 'europa-terminal/README.md', data: readmeTxt },
-      { name: 'europa-terminal/LICENSE', data: licenseTxt }
+      { name: 'barotrauma-save-editor/barotrauma-save-editor.html', data: htmlTxt },
+      { name: 'barotrauma-save-editor/README.md', data: readmeTxt },
+      { name: 'barotrauma-save-editor/LICENSE', data: licenseTxt }
     ]);
-    triggerDownload(new Blob([zipBytes], { type: 'application/zip' }), 'europa-terminal-offline.zip');
-    showToast('Downloaded europa-terminal-offline.zip (HTML + README + LICENSE) — extract & open locally for offline use!');
+    triggerDownload(new Blob([zipBytes], { type: 'application/zip' }), 'barotrauma-save-editor-offline.zip');
+    showToast('Downloaded barotrauma-save-editor-offline.zip (HTML, README, LICENSE). Extract to run offline.');
   } catch (err) {
     showToast('Offline bundle export failed: ' + err.message, 'error');
   }
@@ -5762,8 +5779,8 @@ async function downloadOfflineBundle() {
 async function downloadOfflineHtmlOnly() {
   try {
     const htmlTxt = await getCleanSelfHtml();
-    triggerDownload(new Blob([htmlTxt], { type: 'text/html;charset=utf-8' }), 'europa-terminal.html');
-    showToast('Downloaded europa-terminal.html — open this local file anytime offline!');
+    triggerDownload(new Blob([htmlTxt], { type: 'text/html;charset=utf-8' }), 'barotrauma-save-editor.html');
+    showToast('Downloaded barotrauma-save-editor.html for local offline use.');
   } catch (err) {
     showToast('HTML export failed: ' + err.message, 'error');
   }
@@ -6125,7 +6142,7 @@ function applyCampaignTransplant() {
   }
 }
 
-// Boot Europa Terminal v9
+// Boot Barotrauma Save Editor v1.9.2
 hydrateStaticIcons();
 buildDatalists();
 syncSettingsUI();
